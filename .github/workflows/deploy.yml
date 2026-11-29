@@ -106,6 +106,11 @@ jobs:
       - name: Check that the place flags are what the era snapshot makes
         run: python3 node_modules/@daviddef/archive-kit/kit/tools/placeflags.py --snapshot src/data/era-snapshot.json --places src/data/place-rows.json --alias src/data/flag-places.json --countries src/data/flag-countries.json --out "$RUNNER_TEMP/placeflags.json" && cmp "$RUNNER_TEMP/placeflags.json" src/data/place-flags.json
         working-directory: site
+      # The record pages behind the readings (/snapshots/, kit/docs/snapshots.md, 29 November 2026): the committed rows are what
+      # their sources make, every picture is one the site holds, and no row supports a person the archive marks as living.
+      - name: Check the snapshots
+        run: npm run check:snapshots
+        working-directory: site
       # A found row must say which page of the archive the finding went into (its `ev`), or say `logOnly` (kit/docs/whats-new-receipts.md,
       # 12 November 2026). Only rows dated from the day in docs/row-pages.json are checked; earlier rows are left as they are.
       - name: Check that every new found row names the page it updated
