@@ -1,0 +1,6 @@
+# Record pages read for this archive, one row per find, shown on /snapshots/ (kit/docs/snapshots.md).
+# id|entry|page|title|film|where|view|says|slugs|captured|note
+# To add a find: save the crop in site/public/snaps/, add one row of those 11 fields below, then run
+#   python3 site/node_modules/@daviddef/archive-kit/kit/tools/snapshots.py --root .
+# and commit site/src/data/snapshots.json. Nothing about a living person. The pictures the site already showed
+# before this page existed are listed in tools/snapshot_rows.py.

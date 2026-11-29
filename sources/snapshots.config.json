@@ -1,0 +1,26 @@
+{
+  "people": [
+    {
+      "file": "site/src/data/register.json",
+      "slug": "slug",
+      "name": "name",
+      "route": "/people/{slug}/",
+      "living": [
+        "living",
+        "bare"
+      ]
+    },
+    {
+      "file": "site/src/data/english-people.json",
+      "slug": "slug",
+      "name": "name",
+      "route": "/people/{slug}/",
+      "living": [
+        "living"
+      ]
+    }
+  ],
+  "extra": [
+    "site/src/data/snapshot-rows.json"
+  ]
+}

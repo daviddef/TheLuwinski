@@ -60,6 +60,9 @@ HAND_EDITED = {
     "data/names-aliases.json",               # forms of a name the data states for a person who has a page (18 Oct 2026)
     "data/living-year-allow.json",           # reviewed exceptions to the kit's printed-year gate, each with its reason (25 Oct 2026)
     "data/record-plates.json",               # which scans belong to which ledger entry, and whether the archive may show them
+    # /snapshots/ (29 Nov 2026): scripts write both files, but their words are typed (in tools/snapshot_rows.py and sources/snapshots.psv)
+    "site/src/data/snapshot-rows.json",      # tools/snapshot_rows.py: the record pictures the site already showed
+    "site/src/data/snapshots.json",          # the kit's snapshots.py, from those rows and sources/snapshots.psv; held by check:snapshots
 }
 
 # Data files a script writes. Their generator's own scrub gate is the guard; scanning them here would only meet
