@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import Snapshots from "@daviddef/archive-kit/components/Snapshots.astro";
+import { u } from "../lib/url.js";
+import S from "../data/snapshots.json";
+---
+<Base title="The Pages Themselves" noAutolink={true}
+  subtitle={`Research · ${S.count} pictures of record pages, entries and official documents`}
+  lede="Register entries, index leaves, directory pages and Kurt's own papers, gathered from the pages of this archive that argue from them.">
+  <Snapshots rows={S.rows} u={u}
+    credit="The originals belong to whoever keeps them: the Landesarchiv Berlin, the Archiwum Państwowe w Bydgoszczy, the Zentral- und Landesbibliothek Berlin, the Austrian National Library's digitised run of the Reichsgesetzblatt, the Church of the Immaculate Conception in Rosebank, and the family for its own papers."
+    note="This is not every record the archive has read: many are held as links or as words only, and the work log says which."
+    links={[["/sources/", "Sources"], ["/searched/", "What Has Been Read"], ["/method/", "Method"]]} />
+</Base>

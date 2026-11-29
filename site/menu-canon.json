@@ -49,6 +49,12 @@
       "route": "/changes/",
       "label": "What changed",
       "asks": "What happened, most recent first?"
+    },
+    {
+      "key": "snapshots",
+      "route": "/snapshots/",
+      "label": "Snapshots",
+      "asks": "What does the page behind a reading look like?"
     }
   ],
   "optional": [

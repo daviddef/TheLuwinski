@@ -1,0 +1,437 @@
+{
+ "note": "Built by tools/snapshot_rows.py. Do not edit by hand.",
+ "rows": [
+  {
+   "id": "szubin-1874-akt9-parents",
+   "entry": "",
+   "page": "/pollnow-1874-marriage.jpg",
+   "title": "Standesamt Schubin, marriage entry akt 9 of 1874, the line naming the groom's parents",
+   "film": "Archiwum Państwowe w Bydgoszczy, USC Szubin Miasto, sygn. 141: marriage register 1874",
+   "where": "akt nr 9 of 1874, scan 10",
+   "view": "",
+   "says": "“…holz und der [name] geb. Pollnow”. The disputed capital of the mother's forename and the clerk's certain P of Pollnow are on this one line.",
+   "slugs": [
+    "sally-leibholz",
+    "friederike-schmul-leibholz"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "szubin-1874-control-h",
+   "entry": "",
+   "page": "/pollnow-1874-control-H.jpg",
+   "title": "The registrar's capital H, in the word Hammerstein",
+   "film": "Archiwum Państwowe w Bydgoszczy, USC Szubin Miasto, sygn. 141: marriage register 1874",
+   "where": "akt nr 9 of 1874, scan 10",
+   "view": "",
+   "says": "H, from Hammerstein, written twice on this page as the groom's birthplace and residence, so the reading is certain.",
+   "slugs": [],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "szubin-1874-control-p",
+   "entry": "",
+   "page": "/pollnow-1874-control-P.jpg",
+   "title": "The registrar's capital P, in the word Pollnow",
+   "film": "Archiwum Państwowe w Bydgoszczy, USC Szubin Miasto, sygn. 141: marriage register 1874",
+   "where": "akt nr 9 of 1874, scan 10",
+   "view": "",
+   "says": "P, from Pollnow, four words along the same line as the name in question.",
+   "slugs": [],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "szubin-1874-control-w",
+   "entry": "",
+   "page": "/pollnow-1874-control-W.jpg",
+   "title": "The registrar's capital W, in the surname Wengatz",
+   "film": "Archiwum Państwowe w Bydgoszczy, USC Szubin Miasto, sygn. 141: marriage register 1874",
+   "where": "akt nr 8 of 1874, the scan before akt nr 9",
+   "view": "",
+   "says": "W, from Wengatz, in the same hand and ink. His W is two rounded, looping arches, with no straight strokes and no crossbar.",
+   "slugs": [],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "szubin-1874-akt8-december",
+   "entry": "",
+   "page": "/akt8-december-1874.jpg",
+   "title": "Standesamt Schubin, akt 8 of 1874, the date line used as a control",
+   "film": "Archiwum Państwowe w Bydgoszczy, USC Szubin Miasto, sygn. 141: marriage register 1874",
+   "where": "akt nr 8 of 1874, the date line",
+   "view": "",
+   "says": "“December” on the date line of the previous entry, in the same hand. The word on akt nr 9 has the same construction: one large looped capital D, then “ecember”.",
+   "slugs": [],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "szubin-death-index-l",
+   "entry": "",
+   "page": "/szubin-sterbe-index-L.jpg",
+   "title": "The Schubin death index: the head of the L slot",
+   "film": "Archiwum Państwowe w Bydgoszczy, USC Szubin Miasto, sygn. 246: alphabetical index to the Schubin death register, 1894 to 1908",
+   "where": "scan 45",
+   "view": "",
+   "says": "Surnames beginning with L, grouped under year headings. K ends on scan 44 and M begins on scan 49; the first name in the slot is Lehmann, Moses, Schneider.",
+   "slugs": [],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "adressbuch-1913-standesamt-i",
+   "entry": "",
+   "page": "/charlottenburg-standesamt-i-1913.png",
+   "title": "Berliner Adressbuch 1913, Charlottenburg part, printed page 505: Standesamt I",
+   "film": "Berliner Adressbuch 1913 (Zentral- und Landesbibliothek Berlin)",
+   "where": "Charlottenburg part, printed page 505",
+   "view": "",
+   "says": "“Standesamt I. Rankestr. 10. Umfassend die Stadtbezirke Hochschulviertel 1–7, Am Kurfürstendamm 1–6, Ostviertel 1–8.” Standesbeamter: v. Fischer-Treuenfeld.",
+   "slugs": [],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "adressbuch-1913-ostviertel",
+   "entry": "",
+   "page": "/ostviertel-2-1913.png",
+   "title": "The 1913 district list: the streets of Ostviertel 2",
+   "film": "Berliner Adressbuch 1913 (Zentral- und Landesbibliothek Berlin)",
+   "where": "Charlottenburg part, printed page 673, the Stadtteile und Stadtbezirke list",
+   "view": "",
+   "says": "The strip carries “Lutherstr. 12–43” among the streets of Ostviertel 2 (the district heading sits above this crop), and number 34 falls inside that range.",
+   "slugs": [],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "adressbuch-1913-lutherstrasse-34",
+   "entry": "",
+   "page": "/lutherstrasse-34-1913.png",
+   "title": "The household at Lutherstraße 34 in 1913",
+   "film": "Berliner Adressbuch 1913 (Zentral- und Landesbibliothek Berlin)",
+   "where": "Teil III, printed page 535",
+   "view": "",
+   "says": "“Leibholz, J., Kfm.” among the tenants of one apartment house, with 35 E. Waldeyer starting the next house below. A surname is not a religion and a shared address is not a relationship.",
+   "slugs": [],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "birth-index-1912-nr-963",
+   "entry": "",
+   "page": "/kurt-963.png",
+   "title": "The 1912 birth index of Standesamt Berlin VIII: Luwinski, Kurt Myszislaus, 963",
+   "film": "Landesarchiv Berlin, P Rep. 523 Nr. 1395: name index to the birth register, Standesamt Berlin VIII, 1912",
+   "where": "page 75, the May block",
+   "view": "",
+   "says": "“Luwinski · Kurt Myszislaus. · 963”, between Lentz (919) and Labardin (965).",
+   "slugs": [
+    "kurt-israel-luwinski"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "marriage-index-1924-nr-6",
+   "entry": "",
+   "page": "/leibholz-luwinski-1924.png",
+   "title": "The 1924 marriage index: Leibholz and Luwinski, number 6",
+   "film": "Landesarchiv Berlin, P Rep. 161 Nr. 271: name index to the marriage register, Standesamt Schöneberg II, 1924 to 1928",
+   "where": "page 221, under the year 1924",
+   "view": "",
+   "says": "Leibholz, mos., married to Luwinski, kath., number 6, and the same entry again under Luwinski: the index enters every marriage twice.",
+   "slugs": [
+    "jacob-leibholz",
+    "auguste-lizzy-luwinski-fricke"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "marriage-1924-nr-6-sheet-1",
+   "entry": "",
+   "page": "/leibholz-luwinski-1924-blatt1.jpg",
+   "title": "Standesamt Schöneberg II, marriage register 1924 Nr. 6, first sheet",
+   "film": "Landesarchiv Berlin, P Rep. 161 Nr. 171: Standesamt Schöneberg II, marriage register 1924",
+   "where": "Nr. 6, first sheet",
+   "view": "",
+   "says": "The merchant Jakob Leibholz and the milliner Auguste Luwinski, at Berlin-Schöneberg on 5 January 1924. The two blocks in the right margin were added fifteen and sixteen years after the wedding.",
+   "slugs": [
+    "jacob-leibholz",
+    "auguste-lizzy-luwinski-fricke"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "marriage-1924-nr-6-sheet-2",
+   "entry": "",
+   "page": "/leibholz-luwinski-1924-blatt2.jpg",
+   "title": "Standesamt Schöneberg II, marriage register 1924 Nr. 6, second sheet",
+   "film": "Landesarchiv Berlin, P Rep. 161 Nr. 171: Standesamt Schöneberg II, marriage register 1924",
+   "where": "Nr. 6, second sheet",
+   "view": "",
+   "says": "The witnesses, the registrar's formula, and four signatures in the parties' own hands.",
+   "slugs": [
+    "jacob-leibholz",
+    "auguste-lizzy-luwinski-fricke"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "decree-1938-page-1044",
+   "entry": "",
+   "page": "/rgbl-1938-1044.png",
+   "title": "The Second Decree on family names and forenames, 17 August 1938",
+   "film": "Reichsgesetzblatt 1938, Teil I",
+   "where": "Nr. 130, page 1044; scan via Wikimedia Commons from the Austrian National Library's digitised run",
+   "view": "",
+   "says": "The Zweite Verordnung zur Durchführung des Gesetzes über die Änderung von Familiennamen und Vornamen. § 2 required Jews with other forenames to add Israel or Sara from 1 January 1939.",
+   "slugs": [],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "death-1943-wedding-nr-1291",
+   "entry": "",
+   "page": "/gertrud-leibholz-sterbeeintrag-1943.jpg",
+   "title": "Standesamt Berlin-Wedding, death register 1943 Nr. 1291",
+   "film": "Landesarchiv Berlin, P Rep. 830 Nr. 114: Standesamt Berlin-Wedding, death register 1943",
+   "where": "Nr. 1291, entered 8 March 1943",
+   "view": "",
+   "says": "Gertrud Sara Leibholz, born 13 July 1894 in Berlin, died 27 February 1943 at Iranische Straße 2, in the Jewish Hospital. The cause of death is written at the foot.",
+   "slugs": [],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "death-index-kreuzberg-1948-nr-2493",
+   "entry": "",
+   "page": "/heinrich-leibholz-kreuzberg-1948.png",
+   "title": "Kreuzberg death index 1948: Leibholz, Heinrich, Nr. 2493",
+   "film": "Landesarchiv Berlin: name indexes to the Berlin death registers, borough by borough",
+   "where": "Standesamt Kreuzberg 1948, P Rep. 510 Nr. 667, page 180, under August",
+   "view": "",
+   "says": "“Leibholz · Heinrich · 2493 · 9.”, under the month heading August, among neighbouring surnames beginning with L.",
+   "slugs": [
+    "heinrich-leibholz"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "death-index-kreuzberg-1960-nr-316",
+   "entry": "",
+   "page": "/klara-leipsholz-kreuzberg-1960.png",
+   "title": "Kreuzberg death index 1960: Leipsholz geb. Diedring, Johanne Klara, Nr. 316",
+   "film": "Landesarchiv Berlin: name indexes to the Berlin death registers, borough by borough",
+   "where": "Standesamt Kreuzberg 1960, P Rep. 510 Nr. 679, page 123, under Februar",
+   "view": "",
+   "says": "“Leipsholz geb. Diedring · Johanne Klara · 4. · – · 316”. The religion column is a dash; the archive has only the index, not the entry.",
+   "slugs": [
+    "johanne-klara-leipsholz-diedring"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "death-index-tiergarten-1974-nr-1160",
+   "entry": "",
+   "page": "/ella-leibholz-tiergarten-1974.png",
+   "title": "Tiergarten death index 1974: Leibholz geb. Baesler, Ella Josephine Martha, Nr. 1160",
+   "film": "Landesarchiv Berlin: name indexes to the Berlin death registers, borough by borough",
+   "where": "Standesamt Tiergarten 1974, P Rep. 820 Nr. 37, page 67",
+   "view": "",
+   "says": "“Leibholz geb. Baesler · Ella Josephine Martha · 22.6. · 1160 · ev.”, directly under Leiber verh. Neumann.",
+   "slugs": [
+    "ella-josephine-martha-leibholz-baesler"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "death-index-tempelhof-1982-nr-161",
+   "entry": "",
+   "page": "/leibholz-tempelhof-1982.png",
+   "title": "Tempelhof death index 1982: Leibholz geb. Schötzow, Charlotte Herta Marie, Nr. 161",
+   "film": "Landesarchiv Berlin: name indexes to the Berlin death registers, borough by borough",
+   "where": "Standesamt Tempelhof 1982, P Rep. 150 Nr. 943, page 76",
+   "view": "",
+   "says": "“Leibholz geb. Schötzow · Charlotte Herta Marie · 14. 1. · 161 · ev.”, under Lehrke.",
+   "slugs": [
+    "charlotte-herta-marie-leibholz-schotzow"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "death-index-wilmersdorf-1983-nr-304",
+   "entry": "",
+   "page": "/hilde-leibholz-wilmersdorf-1983.png",
+   "title": "Wilmersdorf death index 1983: Leibholz, Hilde Henriette, Nr. 304",
+   "film": "Landesarchiv Berlin: name indexes to the Berlin death registers, borough by borough",
+   "where": "Standesamt Wilmersdorf 1983, P Rep. 570 Nr. 2361, page 70",
+   "view": "",
+   "says": "“Leibholz · Hilde Henriette · 7. 2. · 304”, under Lehnig. No married name, and the religion column is left blank.",
+   "slugs": [
+    "hilde-henriette-leibholz"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "death-index-reinickendorf-1988-nr-2306",
+   "entry": "",
+   "page": "/leipholz-marie-1988.jpg",
+   "title": "Reinickendorf death index 1988: Leipholz, Marie",
+   "film": "Landesarchiv Berlin: name indexes to the Berlin death registers, borough by borough",
+   "where": "Standesamt Reinickendorf 1988, P Rep. 130 Nr. 1484, page 76",
+   "view": "",
+   "says": "The picture shows the name on the row, printed between Leinkram and Leisegang. The full row reads “Leipholz | Marie | 05.11. | 2306 | ev.”",
+   "slugs": [
+    "marie-leipholz"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "licence-1934-cover",
+   "entry": "",
+   "page": "/kurt-fuehrerschein-1934-cover.jpg",
+   "title": "Kurt's Berlin driving licence of 1934, the cover",
+   "film": "Family papers in the family's keeping: Kurt Luwinski's driving licence and driving permit of 1934 and passport of 1939",
+   "where": "driving licence, form Nr. 23 II (Berlin 1933), the cover page",
+   "view": "",
+   "says": "The Führerschein, printed in Fraktur and completed by hand: issued for Kurt Luwinski, born at Berlin on 11 May 1912.",
+   "slugs": [
+    "kurt-israel-luwinski"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "licence-1934-inner",
+   "entry": "",
+   "page": "/kurt-fuehrerschein-1934-inner.jpg",
+   "title": "Kurt's Berlin driving licence of 1934, the inside",
+   "film": "Family papers in the family's keeping: Kurt Luwinski's driving licence and driving permit of 1934 and passport of 1939",
+   "where": "driving licence, the inner spread, Liste Nr. 9002/34",
+   "view": "",
+   "says": "Dated Berlin, 30 January 1934, under the Police President's stamp, with two 2-Mark Prussian fee stamps and the holder's signature. Verbrennungsmaschinen stands; Elektromotoren and Dampfmaschinen are struck out.",
+   "slugs": [
+    "kurt-israel-luwinski"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "permit-1934-cover",
+   "entry": "",
+   "page": "/kurt-idp-1934-cover.jpg",
+   "title": "Kurt's international driving permit of 1934, the cover",
+   "film": "Family papers in the family's keeping: Kurt Luwinski's driving licence and driving permit of 1934 and passport of 1939",
+   "where": "international driving permit, the cover",
+   "view": "",
+   "says": "Internationaler Führerschein under the International Convention of 24 April 1926, issued at Berlin on the 26th; the month is a faded rubber stamp and is not read.",
+   "slugs": [
+    "kurt-israel-luwinski"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "permit-1934-holder-page",
+   "entry": "",
+   "page": "/kurt-idp-1934-angaben.jpg",
+   "title": "Kurt's international driving permit of 1934, the holder's page",
+   "film": "Family papers in the family's keeping: Kurt Luwinski's driving licence and driving permit of 1934 and passport of 1939",
+   "where": "international driving permit, page 3, Angaben über den Führer",
+   "view": "",
+   "says": "The Police President's stamp, Abteilung III, Kraftverkehrsamt. Name, forename, place of birth, date of birth and residence are all five empty.",
+   "slugs": [
+    "kurt-israel-luwinski"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "passport-1939-description",
+   "entry": "",
+   "page": "/kurt-reisepass-1939-beschreibung.jpg",
+   "title": "Kurt's German passport of 1939, the description page",
+   "film": "Family papers in the family's keeping: Kurt Luwinski's driving licence and driving permit of 1934 and passport of 1939",
+   "where": "passport, Personenbeschreibung",
+   "view": "",
+   "says": "Occupation Hutmacher, born Berlin 11 May 1912, residence Johannesburg. The wife column and the whole children table are struck through with a single diagonal line.",
+   "slugs": [
+    "kurt-israel-luwinski"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "passport-1939-signature",
+   "entry": "",
+   "page": "/kurt-reisepass-1939-signature.jpg",
+   "title": "Kurt's German passport of 1939, the signature page",
+   "film": "Family papers in the family's keeping: Kurt Luwinski's driving licence and driving permit of 1934 and passport of 1939",
+   "where": "passport, Unterschrift des Paßinhabers",
+   "view": "",
+   "says": "Signed Israel Kurt Luwinski, over the stamp of the German Consulate in Johannesburg, 26 July 1939.",
+   "slugs": [
+    "kurt-israel-luwinski"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "passport-1939-validity",
+   "entry": "",
+   "page": "/kurt-reisepass-1939-geltung.jpg",
+   "title": "Kurt's German passport of 1939, the validity page",
+   "film": "Family papers in the family's keeping: Kurt Luwinski's driving licence and driving permit of 1934 and passport of 1939",
+   "where": "passport, Geltungsbereich des Passes",
+   "view": "",
+   "says": "Valid at home and abroad, issued by the German Consulate Johannesburg on 26 July 1939 and void on 25 July 1940 unless extended.",
+   "slugs": [
+    "kurt-israel-luwinski"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "passport-1939-stamps",
+   "entry": "",
+   "page": "/kurt-reisepass-1939-stamps.jpg",
+   "title": "Kurt's German passport of 1939, a stamped page",
+   "film": "Family papers in the family's keeping: Kurt Luwinski's driving licence and driving permit of 1934 and passport of 1939",
+   "where": "passport, a stamped page",
+   "view": "",
+   "says": "Two German consular stamps and, across them, an oval South African immigration officer's stamp with an officer's initials through it. The year on that stamp is not legible in the photograph and is not guessed.",
+   "slugs": [
+    "kurt-israel-luwinski"
+   ],
+   "captured": "",
+   "note": ""
+  },
+  {
+   "id": "rosebank-1940-entry-13",
+   "entry": "",
+   "page": "/wear-robertson-1940.png",
+   "title": "Rosebank parish marriage register, entry 13 of 1940",
+   "film": "Original Marriage Register, Rosebank, Johannesburg (supplied by the Church of the Immaculate Conception, Rosebank)",
+   "where": "form B.M.D. 3 (Union), entry no. 13 of 1940; the viewer link is the filmed record of the same entry, digital film 008161359, frame 475",
+   "view": "https://www.familysearch.org/ark:/61903/3:1:3Q9M-CS29-J6PZ",
+   "says": "Leonard Aubrey Robert Wear, 23, born in England, Army, and Phyllis Agnes Robertson, 25, born in Natal, shorthand typist, married by banns on 7 September 1940. The form has no column for anybody's parents.",
+   "slugs": [],
+   "captured": "",
+   "note": ""
+  }
+ ]
+}

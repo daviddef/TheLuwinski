@@ -306,6 +306,11 @@
           "blurb": "The records and files this archive has actually read."
         },
         {
+          "path": "/snapshots/",
+          "title": "Snapshots",
+          "blurb": "The record pages behind the readings, with where each one is."
+        },
+        {
           "path": "/open-questions/",
           "title": "Open questions",
           "blurb": "Things this archive cannot answer yet, in the order they are worth attacking."
