@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev --port 4331",
-    "build": "npm run check:pin && npm run build:register && npm run build:names && npm run build:given && npm run build:evidence && npm run build:records && npm run flags:data && npm run check:snapshots && astro build && npm run autolink && npm run sourcelink && npm run check:templates && python3 ../tools/build-search.py && npm run check:search && npm run sitemap && npm run check:book && npm run check:pulse && npm run check:row-pages && npm run check:living && npm run check:prose && npm run check:families && npm run check:lines && npm run check:worklist && npm run check:covers && npm run check:matches && npm run check:evidence && npm run check:superseded && npm run check:sources && npm run check:pages && npm run check:inline && npm run check:rows && npm run check:nav && npm run check:links && npm run check:namesakes && npm run check:story && npm run check:directline && npm run check:familylines && npm run check:familyribbon && npm run check:ribbonflags && npm run check:standard && npm run check:era-ground && npm run check:era && npm run check:era:selftest && npm run hide:search && npm run sitemap && npm run check:hidden",
+    "build": "npm run check:pin && npm run build:register && npm run build:names && npm run build:given && npm run build:evidence && npm run build:records && npm run flags:data && npm run check:snapshots && astro build && npm run autolink && npm run sourcelink && npm run check:templates && python3 ../tools/build-search.py && npm run check:search && npm run sitemap && npm run check:book && npm run check:pulse && npm run check:row-pages && npm run check:living && npm run check:prose && npm run check:families && npm run check:lines && npm run check:worklist && npm run check:covers && npm run check:matches && npm run check:evidence && npm run check:superseded && npm run check:sources && npm run check:pages && npm run check:inline && npm run check:rows && npm run check:nav && npm run check:links && npm run check:namesakes && npm run check:story && npm run check:directline && npm run check:familylines && npm run check:familyribbon && npm run check:ribbonflags && npm run check:standard && npm run check:era-ground && npm run check:era && npm run check:era:selftest && npm run hide:search && npm run sitemap && npm run check:hidden && npm run typeset",
     "preview": "astro preview --port 4331",
     "check:search": "python3 ../tools/check-search.py",
     "check:snapshots": "python3 ../tools/snapshot_rows.py --check && python3 node_modules/@daviddef/archive-kit/kit/tools/snapshots.py --root .. --check",
@@ -23,6 +23,7 @@
     "check:names": "python3 ../tools/build-names-index.py --check",
     "autolink": "python3 ../tools/build-living-list.py && python3 node_modules/@daviddef/archive-kit/kit/tools/autolink.py --dist dist --index src/data/names-index.json --living ../private/living.json --allow-prefix /people/ --allow-prefix /search/",
     "sourcelink": "python3 node_modules/@daviddef/archive-kit/kit/tools/sourcelink.py --dist dist --root ..",
+    "typeset": "python3 node_modules/@daviddef/archive-kit/kit/tools/typeset.py --dist dist",
     "check:namesakes": "python3 ../tools/check-namesakes.py --dist dist && python3 ../tools/check-namesakes.py --dist dist --selftest",
     "check:story": "python3 node_modules/@daviddef/archive-kit/kit/tools/checkfamilystory.py --story src/data/story.json --dist dist --person-base /people/ --living ../private/living.json && python3 node_modules/@daviddef/archive-kit/kit/tools/checkfamilystory.py --selftest",
     "check:directline": "python3 node_modules/@daviddef/archive-kit/kit/tools/directline.py --story src/data/story.json --check src/data/direct-line.json",
@@ -61,7 +62,7 @@
     "check:placeflags": "python3 node_modules/@daviddef/archive-kit/kit/tools/placeflags.py --snapshot src/data/era-snapshot.json --places src/data/place-rows.json --alias src/data/flag-places.json --countries src/data/flag-countries.json --out \"${TMPDIR:-/tmp}/luwinski-placeflags.json\" && cmp \"${TMPDIR:-/tmp}/luwinski-placeflags.json\" src/data/place-flags.json"
   },
   "dependencies": {
-    "@daviddef/archive-kit": "github:daviddef/TheArchiveKit#3103f88d02a0131ca952cccfa575f139544b743e",
+    "@daviddef/archive-kit": "github:daviddef/TheArchiveKit#63f1390c0d364bc6903e0acb542a3929bfe7c566",
     "astro": "^5.18.2"
   },
   "devDependencies": {

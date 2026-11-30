@@ -261,6 +261,11 @@ jobs:
           (cd site && python3 node_modules/@daviddef/archive-kit/kit/tools/sitemap.py)
           python3 tools/hide-from-search.py --dist site/dist --check
           python3 tools/hide-from-search.py --selftest
+      # Sets the person and place pages (kit/tools/typeset.py): paragraphs, spacing and small print. Last on purpose, so every
+      # check above reads the pages unchanged; the tool leaves any page as built if its words would not come out the same.
+      - name: Set the person and place pages
+        run: npm run typeset
+        working-directory: site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

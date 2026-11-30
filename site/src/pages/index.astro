@@ -500,7 +500,7 @@ for (let y = 1860; y <= 2030; y += 20) decades.push(y);
     align-items: stretch;
   }
   .spines .gen {
-    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--sans);
     font-size: .72rem; letter-spacing: .07em; text-transform: uppercase;
     color: var(--ink-faint);
     padding: .85rem .2rem 0 0;
@@ -534,7 +534,7 @@ for (let y = 1860; y <= 2030; y += 20) decades.push(y);
   .tl-axis { position: relative; height: 1.5rem; margin-left: 15rem; border-bottom: 1px solid var(--rule); }
   .tl-tick { position: absolute; top: 0; transform: translateX(-50%); }
   .tl-tick span {
-    font-family: ui-sans-serif, system-ui, sans-serif; font-size: .6875rem;
+    font-family: var(--sans); font-size: .6875rem;
     letter-spacing: .08em; color: var(--ink-faint);
   }
   .tl-row { display: grid; grid-template-columns: 15rem 1fr; align-items: center; min-height: 2.2rem; }
@@ -552,7 +552,7 @@ for (let y = 1860; y <= 2030; y += 20) decades.push(y);
   .tl-row.s .tl-bar { background: var(--accent); opacity: .45; }
   .tl-b, .tl-d {
     position: absolute; top: 50%; transform: translateY(-50%);
-    font-family: ui-sans-serif, system-ui, sans-serif; font-size: .6rem; color: var(--ink-faint);
+    font-family: var(--sans); font-size: .6rem; color: var(--ink-faint);
     white-space: nowrap;
   }
   .tl-b { right: 100%; padding-right: .3rem; }
@@ -581,7 +581,7 @@ for (let y = 1860; y <= 2030; y += 20) decades.push(y);
     padding: 1rem 2.4rem 1rem 1.2rem; margin: 1rem 0 .4rem; max-width: none;
   }
   .tl-detail .tl-who {
-    display: block; font-family: ui-sans-serif, system-ui, sans-serif;
+    display: block; font-family: var(--sans);
     font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint);
   }
   .tl-detail b { display: block; font-size: 1rem; margin: .2rem 0 .1rem; }
@@ -613,7 +613,7 @@ for (let y = 1860; y <= 2030; y += 20) decades.push(y);
   }
   .spines .sib .rel {
     display: block;
-    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--sans);
     font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase;
     color: var(--ink-faint); margin-bottom: .45rem;
   }
@@ -628,7 +628,7 @@ for (let y = 1860; y <= 2030; y += 20) decades.push(y);
   }
   .spines .sibs > span:first-child {
     display: block;
-    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-family: var(--sans);
     font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase;
     color: var(--ink-faint); margin-bottom: .25rem;
   }
@@ -673,7 +673,7 @@ for (let y = 1860; y <= 2030; y += 20) decades.push(y);
     .spines .node.both { grid-column: auto; }
     .spines .lane {
       display: block;
-      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-family: var(--sans);
       font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase;
       color: var(--ink-faint); margin-bottom: .4rem;
     }
