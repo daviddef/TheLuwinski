@@ -21,7 +21,7 @@
    ]
   }
  ],
- "unreconciled": 34,
+ "unreconciled": 33,
  "rows": [
   {
    "n": 1,
@@ -141,10 +141,10 @@
   {
    "n": 15,
    "what": "Whether Derrick should be told before any more strangers are",
-   "state": "blocked",
+   "state": "done",
    "owner": "David",
    "since": "2026-09-15",
-   "note": "Raised twice and overruled twice, which is the family's decision and not this archive's to make — but it is recorded here because it is still live. Five living people have now been written to about a finding that concerns a man who has not, so far as this archive knows, been told that his family is writing to them."
+   "note": "*** CLOSED 30 NOVEMBER 2026. David confirmed that Derrick has agreed to publication. No date or wording of that agreement was given with the confirmation, so none is recorded. *** What stood before: Raised twice and overruled twice, which is the family's decision and not this archive's to make — but it is recorded here because it is still live. Five living people have now been written to about a finding that concerns a man who has not, so far as this archive knows, been told that his family is writing to them."
   },
   {
    "n": 16,
@@ -472,7 +472,11 @@
    "state": "blocked",
    "owner": "the Arquivo Geral do Exército, Lisboa",
    "since": "2026-09-15",
-   "note": "A reply came in at 06:54 on 15 September and was sitting unread. Maria Joao Pires, Coordinator of the Arquivo da Defesa Nacional, writes that for military records one must contact the ARQUIVO GERAL DO EXERCITO, arqgex@exercito.pt — a different body from the Arquivo Historico Militar this archive had already written to. Written to the same hour, citing the referral by name and date, Gmail 1a0a40447162eada. The prize is the same as it always was: a Portuguese military recenseamento names the father AND the mother of the man recensed, and Henrique's father is unknown. Row 33 makes this more important, not less — the South African civil registers have no parentage field at all, so the Portuguese paperwork is the only route left for him. Acknowledged the same day at 07:42: \"Confirma-se a receção da sua correspondência eletrónica a qual será tratada pelos nossos serviços.\" So the referral address works. An acknowledgement, not an answer."
+   "note": "A reply came in at 06:54 on 15 September and was sitting unread. Maria Joao Pires, Coordinator of the Arquivo da Defesa Nacional, writes that for military records one must contact the ARQUIVO GERAL DO EXERCITO, arqgex@exercito.pt — a different body from the Arquivo Historico Militar this archive had already written to. Written to the same hour, citing the referral by name and date, Gmail 1a0a40447162eada. The prize is the same as it always was: a Portuguese military recenseamento names the father AND the mother of the man recensed, and Henrique's father is unknown. Row 33 makes this more important, not less — the South African civil registers have no parentage field at all, so the Portuguese paperwork is the only route left for him. Acknowledged the same day at 07:42: \"Confirma-se a receção da sua correspondência eletrónica a qual será tratada pelos nossos serviços.\" So the referral address works. An acknowledgement, not an answer.",
+   "covers": [
+    "letter:1a0a1752c123b19a",
+    "letter:1a0a40447162eada"
+   ]
   },
   {
    "n": 57,
