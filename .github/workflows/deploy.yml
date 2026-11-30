@@ -251,6 +251,16 @@ jobs:
       - name: Check that the at-the-time gate still catches what it should
         run: python3 node_modules/@daviddef/archive-kit/kit/tools/era_selftest.py
         working-directory: site
+      # 30 November 2026, asked by the family: a search engine should not find the archive's living subject by name.
+      # LAST, on purpose: the gates above read noindex as «a living person's page», so they must see the pages as built.
+      # Every page carrying the name loses indexing and the ad script, the sitemap is written again without it, and the
+      # check fails the deploy if one could still be listed. The site's own search (built above) still finds them.
+      - name: Hide the pages that carry the living subject's name from search engines
+        run: |
+          python3 tools/hide-from-search.py --dist site/dist
+          (cd site && python3 node_modules/@daviddef/archive-kit/kit/tools/sitemap.py)
+          python3 tools/hide-from-search.py --dist site/dist --check
+          python3 tools/hide-from-search.py --selftest
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
