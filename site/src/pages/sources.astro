@@ -53,3 +53,13 @@ const reachable = read.filter((r) => r.url || r.held).length;
     because it recorded enough to be checked.
   </p>
 </Base>
+
+<style is:global>
+  /* The kit uses the class name `sr` twice: for the box around this page's source list (Sources.astro), and
+     for one result row in the header search (SearchPop.astro), which is a grid with a 78px first column. The
+     search style is on every page, so the first group of sources was laid out in that 78px column. This puts
+     the list's box back to a plain block, the full width of the header. 1 December 2026. */
+  div.sr[data-total] { display: block; padding: 0; border-top: 0; background: none; }
+  /* A long web address under a title may break, so that it never widens a phone screen. */
+  div.sr[data-total] .sr-meta .mono { min-width: 0; overflow-wrap: anywhere; }
+</style>
