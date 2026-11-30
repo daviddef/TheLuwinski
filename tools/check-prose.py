@@ -62,6 +62,7 @@ HAND_EDITED = {
     "data/record-plates.json",               # which scans belong to which ledger entry, and whether the archive may show them
     # /snapshots/ (29 Nov 2026): scripts write both files, but their words are typed (in tools/snapshot_rows.py and sources/snapshots.psv)
     "site/src/data/snapshot-rows.json",      # tools/snapshot_rows.py: the record pictures the site already showed
+    "site/src/data/source-links.json",       # which citations become reference links: patterns and tables typed by hand
     "site/src/data/snapshots.json",          # the kit's snapshots.py, from those rows and sources/snapshots.psv; held by check:snapshots
 }
 

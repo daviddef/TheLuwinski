@@ -1,0 +1,10 @@
+{
+  "patterns": [
+    {
+      "re": "\\b1939 Adre(?:ss|ß)buch\\b",
+      "url": "https://digital.zlb.de/viewer/image/34115495_1939/1719/",
+      "grade": "register",
+      "title": "Berliner Adressbuch 1939, Zentral- und Landesbibliothek Berlin"
+    }
+  ]
+}
