@@ -66,6 +66,12 @@ jobs:
           python3 ../tools/build-living-list.py --public --out "$RUNNER_TEMP/living.json"
           python3 node_modules/@daviddef/archive-kit/kit/tools/autolink.py --dist dist --index src/data/names-index.json --living "$RUNNER_TEMP/living.json" --allow-prefix /people/ --allow-prefix /search/
         working-directory: site
+      # Record and register citations on the built pages become links to what they cite
+      # (kit/tools/sourcelink.py, site/src/data/source-links.json). After the names, so
+      # neither linker writes inside the other's links. A citation with no held address stays text.
+      - name: Link citations to their sources
+        run: npm run sourcelink
+        working-directory: site
       # Indexes the RENDERED pages, so what is searchable is exactly what a
       # reader can see - and nothing the living-persons rule removed. A page that
       # noindexes itself (a living person's page) is left out of the index.
