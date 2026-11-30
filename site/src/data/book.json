@@ -216,7 +216,7 @@
         },
         {
           "path": "/derrick/",
-          "title": "Derrick",
+          "title": "The join",
           "blurb": "Named, and nothing more."
         },
         {
@@ -304,6 +304,11 @@
           "path": "/searched/",
           "title": "What has actually been read",
           "blurb": "The records and files this archive has actually read."
+        },
+        {
+          "path": "/snapshots/",
+          "title": "Snapshots",
+          "blurb": "The record pages behind the readings, with where each one is."
         },
         {
           "path": "/open-questions/",

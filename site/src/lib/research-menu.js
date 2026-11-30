@@ -24,6 +24,7 @@ export const RESEARCH = [
     dek: "What this archive stands on, how it reads a record, where every open thread stands, and the one study it has made of its own, the DNA.",
     items: [
       { href: "/sources", label: "Sources", asks: "What does this stand on, and where do I check?", atlas: true },
+      { href: "/snapshots", label: "Snapshots", asks: "What does the page behind a reading look like?" },
       { href: "/method", label: "Method", asks: "What would make you believe or not believe this?" },
       { href: "/status", label: "Status", asks: "Where does every open thread stand, and when did it last move?" },
       { href: "/dna", label: "The DNA", asks: "What the DNA says: a test the paper record set for itself, and failed." },

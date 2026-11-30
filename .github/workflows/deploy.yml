@@ -66,6 +66,12 @@ jobs:
           python3 ../tools/build-living-list.py --public --out "$RUNNER_TEMP/living.json"
           python3 node_modules/@daviddef/archive-kit/kit/tools/autolink.py --dist dist --index src/data/names-index.json --living "$RUNNER_TEMP/living.json" --allow-prefix /people/ --allow-prefix /search/
         working-directory: site
+      # Record and register citations on the built pages become links to what they cite
+      # (kit/tools/sourcelink.py, site/src/data/source-links.json). After the names, so
+      # neither linker writes inside the other's links. A citation with no held address stays text.
+      - name: Link citations to their sources
+        run: npm run sourcelink
+        working-directory: site
       # Indexes the RENDERED pages, so what is searchable is exactly what a
       # reader can see - and nothing the living-persons rule removed. A page that
       # noindexes itself (a living person's page) is left out of the index.
@@ -105,6 +111,11 @@ jobs:
       # era snapshot by the kit's placeflags.py (npm run build:placeflags); CI checks the committed file is what they make.
       - name: Check that the place flags are what the era snapshot makes
         run: python3 node_modules/@daviddef/archive-kit/kit/tools/placeflags.py --snapshot src/data/era-snapshot.json --places src/data/place-rows.json --alias src/data/flag-places.json --countries src/data/flag-countries.json --out "$RUNNER_TEMP/placeflags.json" && cmp "$RUNNER_TEMP/placeflags.json" src/data/place-flags.json
+        working-directory: site
+      # The record pages behind the readings (/snapshots/, kit/docs/snapshots.md, 29 November 2026): the committed rows are what
+      # their sources make, every picture is one the site holds, and no row supports a person the archive marks as living.
+      - name: Check the snapshots
+        run: npm run check:snapshots
         working-directory: site
       # A found row must say which page of the archive the finding went into (its `ev`), or say `logOnly` (kit/docs/whats-new-receipts.md,
       # 12 November 2026). Only rows dated from the day in docs/row-pages.json are checked; earlier rows are left as they are.
@@ -240,6 +251,16 @@ jobs:
       - name: Check that the at-the-time gate still catches what it should
         run: python3 node_modules/@daviddef/archive-kit/kit/tools/era_selftest.py
         working-directory: site
+      # 30 November 2026, asked by the family: a search engine should not find the archive's living subject by name.
+      # LAST, on purpose: the gates above read noindex as «a living person's page», so they must see the pages as built.
+      # Every page carrying the name loses indexing and the ad script, the sitemap is written again without it, and the
+      # check fails the deploy if one could still be listed. The site's own search (built above) still finds them.
+      - name: Hide the pages that carry the living subject's name from search engines
+        run: |
+          python3 tools/hide-from-search.py --dist site/dist
+          (cd site && python3 node_modules/@daviddef/archive-kit/kit/tools/sitemap.py)
+          python3 tools/hide-from-search.py --dist site/dist --check
+          python3 tools/hide-from-search.py --selftest
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
