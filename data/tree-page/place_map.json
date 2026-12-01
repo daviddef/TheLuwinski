@@ -323,6 +323,15 @@
   "atlas_id": null,
   "how": "data/era/ground.tsv names the town Gręboszów; point from data/era/towns.tsv (hand (near Dabrowa Tarnowska)); country by the Atlas's geo.country_of"
  },
+ "Gulpilhares, Vila Nova de Gaia": {
+  "name": "Gulpilhares",
+  "lat": 41.0763,
+  "lon": -8.6374,
+  "country": "Portugal",
+  "iso": "PT",
+  "atlas_id": null,
+  "how": "Record Atlas GeoNames gazetteer, the one Gulpilhares in PT; the place of death the death certificate gives, in the register's own words (died: «at home at Rua Nova das Marinhas 82, Gulpilhares, Vila Nova de Gaia»); the only Gulpilhares in Portugal in the gazetteer"
+ },
  "Görkau": {
   "name": "Görkau",
   "lat": 50.5,
@@ -583,15 +592,6 @@
   "iso": "PL",
   "atlas_id": null,
   "how": "data/era/ground.tsv names the town Ostrowo; point from data/era/towns.tsv (hand (Ostrow Wielkopolski)); country by the Atlas's geo.country_of"
- },
- "Porto, Porto, Portugal": {
-  "name": "Porto",
-  "lat": 41.15,
-  "lon": -8.61,
-  "country": "Portugal",
-  "iso": "PT",
-  "atlas_id": "porto",
-  "how": "data/era/ground.tsv names the town Porto; point from data/era/towns.tsv (hand); country by the Atlas's geo.country_of"
  },
  "Posen | Poznan": {
   "name": "Posen",
