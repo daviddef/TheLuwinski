@@ -2107,7 +2107,7 @@ function showUndrawn(id){
   }
   const links=[];
   const mh=mhLinks({id:u.id,given:hid?'':u.given,sur:hid?'':u.sur,hid:hid?1:0});if(mh)links.push('<div class="mhl">On MyHeritage:'+mh+'</div>');
-  if(!hid&&u.place&&by!=null){const lk=recLink(u.place,by);links.push('<div><a href="'+lk.u+'" target="_blank" rel="noopener">'+esc(lk.t)+' ↗</a> <small>'+esc(lk.w)+' for '+esc(u.place)+' around '+by+'</small></div>')}
+  if(!hid&&u.place&&PL[u.place]&&by!=null){const lk=recLink(u.place,by);links.push('<div><a href="'+lk.u+'" target="_blank" rel="noopener">'+esc(lk.t)+' ↗</a> <small>'+esc(lk.w)+' for '+esc(u.place)+' around '+by+'</small></div>')}   // a place the map does not hold has no record link (it threw here)
   h+='<h3>Where to look</h3>'+(links.length?links.join(''):'<p class="note">No link to build yet: there is no place to search, and this page was not given a MyHeritage tree link. Add a year or a place and a records link appears here.</p>');
   $('#panel').innerHTML=h;
 }
