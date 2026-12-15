@@ -15,6 +15,11 @@
         "blurb": "The family of record told once, as a short book: five generations, every paragraph marked."
       },
       {
+        "path": "/direct-line/",
+        "title": "The Spine",
+        "blurb": "The line the story follows, one couple to a generation, down to Kurt."
+      },
+      {
         "path": "/about/",
         "title": "About",
         "blurb": "What this archive is and what it holds, counted; what it will say and what it will not; how to tell it it is wrong."
@@ -258,7 +263,7 @@
           "blurb": "Every couple the archive's records name, with the marriage where a record dates it."
         },
         {
-          "path": "/names/",
+          "path": "/name/",
           "title": "The names she is filed under",
           "blurb": "Six spellings of a maiden surname, three of a forename and four married surnames."
         },

@@ -1,0 +1,59 @@
+---
+/* THE SPINE (16 December 2026, menu plan 1b): the estate's /direct-line/ page, on the kit's Spine component, for the one archive that lacked it.
+ *
+ * WHAT IT DRAWS. The line the story follows (src/pages/story.astro, src/data/story.json), one couple to a generation: the Leibholz of Hammerstein
+ * and Schubin, then Berlin, then Johannesburg. The generations and the people are the archive's own src/data/direct-line.json (made by the kit's
+ * directline.py from the story's ribbon); the years and the places are read from src/data/register.json by slug, so nothing is typed twice.
+ *
+ * WHERE IT STOPS. At Kurt, as the story's own line does. The generation below him is a living person, and the story keeps that rule on its own
+ * page: "named with his parents and nothing else, no town and no one below him". That generation is not drawn here, and the page says why in
+ * the same words as the story's last chapter, not in new ones. The row that would carry it (direct-line.json's generation five) is read for
+ * its number only.
+ *
+ * NOT ONE ROW IS GRADED HERE BEYOND THE STORY'S OWN GRADE. The `confidence` of a row is the grade the story gives that couple's origin
+ * (story.json, ribbon.cards[].originGrade: doc, inf). A DEATH YEAR IS READ ONLY WHERE THE ROW SAYS `showDied`: the story gives no date of death for Jacob
+ * Leibholz on purpose, and the register's year is not printed in its place.
+ */
+import Base from "../layouts/Base.astro";
+import Spine from "@daviddef/archive-kit/components/Spine.astro";
+import register from "../data/register.json";
+import directLine from "../data/direct-line.json";
+import spine from "../data/spine.json";
+import { u } from "../lib/url.js";
+
+const reg = Object.fromEntries(register.people.filter((p) => p.slug).map((p) => [p.slug, p]));
+const birthPlace = (slug) => ((reg[slug]?.facts || []).find((f) => f.ty === "BIRT") || {}).place || "";
+const yearBorn = (slug) => (reg[slug]?.by ? String(reg[slug].by) : "");
+const yearDied = (slug) => (reg[slug]?.dy ? String(reg[slug].dy) : "");
+const page = (slug) => `/people/${slug}/`;
+
+const rows = spine.rows.map((r) => ({
+  gen: r.gen, name: r.name, spouse: r.spouse, note: r.note, confidence: r.confidence,
+  ...(r.person ? {
+    person: r.person, href: page(r.person),
+    ...(r.spousePerson ? { spouseHref: page(r.spousePerson) } : {}),
+    born: yearBorn(r.person), bornPlace: birthPlace(r.person),
+    ...(r.showDied && yearDied(r.person) ? { died: yearDied(r.person), diedPlace: r.diedPlace } : {}),
+  } : {}),
+}));
+---
+<Base title="The Spine"
+      eyebrow="The spine, generation by generation"
+      dek="The line the story follows, one couple to a generation, from a household at Hammerstein to Kurt in Johannesburg. Each row links to the person's own page, where the record is.">
+<section class="blk">
+  <div class="panel" style="margin:1.4rem 0">
+    <p style="margin:0">
+      <strong>A living person (80 or younger, with no death recorded) is named with their relationships and their town and country, and nothing more.</strong>
+      The generation below Kurt is a living person, so it is not drawn on this page. The story tells the family once, as a short book, with every
+      paragraph graded, and its last chapter and <a href={u("/dna/")}>the DNA page</a> say what is known there.
+      <a href={u("/story/")}>The story &rarr;</a> &middot; <a href={u("/method/")}>Method &rarr;</a> &middot;
+      <a href={u("/searched/")}>What has been read &rarr;</a>
+    </p>
+  </div>
+</section>
+<section class="blk">
+  <h2>The line</h2>
+  <Spine rows={rows} u={u} archiveKey="luwinski" directLine={directLine} />
+  <p class="cap">Each grade is the one the story gives that couple&rsquo;s origin: <em>Documented</em> where a record names it, <em>Inferred</em> where the story reasons to it. A death year is shown only for Kurt; the story gives none for the generation before him, and neither does this page.</p>
+</section>
+</Base>

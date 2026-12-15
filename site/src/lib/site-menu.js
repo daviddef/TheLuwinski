@@ -31,7 +31,7 @@ export const DRAWN = [
 export const MENU = [
   ["Start", [["", "Home"], ["/story", "The story"], ["/about", "About"]]],
   ["Our line", [
-    ["/derrick", "The join"], ["/leonard", "Leonard Wear"], ["/wear-line", "Where the Wear line stands"], ["/kurt", "Kurt"],
+    ["/direct-line", "The Spine"], ["/derrick", "The join"], ["/leonard", "Leonard Wear"], ["/wear-line", "Where the Wear line stands"], ["/kurt", "Kurt"],
     ["/ivone", "Ivone"], ["/leibholz", "The Leibholz brothers"], ["/1948", "Nineteen forty-eight"],
   ]],
   ["People", [
@@ -42,6 +42,6 @@ export const MENU = [
     { head: "Places", href: "/places", items: [["/east-prussia", "East Prussia"], ["/mozambique", "Mozambique"], ["/australia", "Australia"], ["/lines", "The Lines"], ["/atlas", "The Atlas"]] },
     { head: "The families", items: [["/families", "All the families"], ["/families/luwinski", "Luwinski"], ["/families/leibholz", "Leibholz"], ["/families/wear", "Wear"]] },
   ]],
-  ["The name", [["/names", "The Name"]]],
+  ["The name", [["/name", "The Name"]]],
   ["Research", navGroups],
 ];
