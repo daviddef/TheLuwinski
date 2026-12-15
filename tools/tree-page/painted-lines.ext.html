@@ -89,6 +89,8 @@ const ROM=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
 /* ---- the model: the focus person, every ancestor, every descendant, and who they married ---- */
 let M=null;
 const shortN=n=>{if(n.length<=28)return n;let o='';for(const w of n.split(/[ ,(:]+/)){if((o+' '+w).trim().length>28)break;o=(o+' '+w).trim()}return o||n.slice(0,28)};
+/* a person's years as text: c. = estimated or approximate, ? = death year not recorded */
+const rby=r=>(r.bye?'c.':'')+r.b,rdy=r=>r.d==null?'':r.dye?'?':(r.dya?'c.':'')+r.d;
 const linkOK=(c,par)=>par&&P[par]&&P[par].dy!=null&&c.by-P[par].by>=13&&c.by-P[par].by<=60;
 function build(id){
   const f=P[id];let skipped=0;
@@ -101,7 +103,7 @@ function build(id){
     const mi=new Set();S.forEach((r,i)=>par(P[i]).forEach(x=>{if(!S.has(x))mi.add(x)}));
     if(S.size+mi.size<=64||d===1){S.mi=mi;break}}
   skipped=0;const ids=[...S.keys(),...S.mi],inSet=new Set(ids);
-  const R=ids.map(i=>{const p=P[i];return{id:i,p,n:p.given,sur:p.sur,b:p.by,d:p.dy,bp:p.bp,dp:p.dp||p.bp,bye:p.bye,dye:p.dye,fi:p.fi,mi:S.has(i)?0:1,rel:S.get(i),
+  const R=ids.map(i=>{const p=P[i];return{id:i,p,n:living(p)?'Living':p.given,sur:p.sur,b:p.by,d:p.dy,bp:p.bp,dp:p.dp,bye:p.bye,dye:p.dye,dya:p.dya,fi:p.fi,mi:S.has(i)?0:1,rel:S.get(i),
     f:null,m:null}});
   const I={};R.forEach(r=>I[r.id]=r);
   R.forEach(r=>{const p=r.p;if(p.father&&inSet.has(p.father)&&linkOK(p,p.father))r.f=p.father;else if(p.father&&P[p.father]&&P[p.father].dy!=null&&inSet.has(p.father))skipped++;
@@ -122,18 +124,19 @@ function build(id){
     tier.forEach(r=>{if(!r.mi)return;const k=R.find(k=>k.f===r.id||k.m===r.id),o=k&&[k.f,k.m].find(x=>x&&x!==r.id&&I[x]&&!I[x].mi);r.key=(o?I[o].key:.5)+.0008});
     tier.sort((a,b)=>a.key-b.key||a.b-b.b);tier.forEach((r,i)=>r.fx=(i+.5)/tier.length)});
   // evidence of where each person was: own birth, birthplaces of children that are not doubtful rows, a recorded move, death
-  R.forEach(r=>{const p=r.p,pts=[[r.b,r.bp,'born']];
-    R.filter(k=>!k.mi&&(k.f===r.id||k.m===r.id)&&!k.dup&&k.bp&&PL[k.bp]).forEach(k=>pts.push([k.b,k.bp,'child born']));
-    if(p.my&&r.dp&&r.dp!==r.bp)pts.push([p.my,r.dp,'move year, may be estimated']);
-    pts.push([r.d,r.dp||r.bp,'died']);
+  R.forEach(r=>{const p=r.p,born=()=>[r.b,r.bp,p.bpe?'born; place taken from a relative':'born',false,rby(r)],pts=[born()];   // point: year, place, what, move estimated, year as text
+    R.filter(k=>!k.mi&&(k.f===r.id||k.m===r.id)&&!k.dup&&k.bp&&!k.p.bpe&&PL[k.bp]).forEach(k=>pts.push([k.b,k.bp,'child born',false,rby(k)]));
+    if(p.my&&r.dp&&r.dp!==r.bp)pts.push([p.my,r.dp,p.mye?'move year estimated, not recorded':'recorded there',p.mye,(p.mye?'c.':'')+p.my]);
+    if(p.route&&!r.dp)p.route.slice(1).forEach(s=>{if(s[1]!=null)pts.push([s[1],s[0],'recorded there',false,(s[2]?'c.':'')+s[1]])});
+    pts.push([r.d,r.dp,'died',false,rdy(r)]);   // no place, no point: the filter below leaves it out
     pts.sort((a,b)=>a[0]-b[0]||(a[2]==='died')-(b[2]==='died'));
     r.pts=pts.filter(x=>x[1]&&PL[x[1]]);
     r.pts=r.pts.filter((x,i,a)=>!(i>0&&i<a.length-1&&a[i-1][1]===a[i+1][1]&&x[1]!==a[i-1][1]&&a[i+1][0]-a[i-1][0]<=8));
-    if(!r.pts.length)r.pts=[[r.b,r.bp,'born']];
+    if(!r.pts.length)r.pts=[born()];
     r.legs=[];
     if(p.route){const rt=p.route,n=rt.length;   // the whole route, in the roster's order; no year means an undated arrival, drawn dashed and never as a journey in time
-      for(let i=1;i<n;i++){const a=rt[i-1],b=rt[i],und=b[1]==null;r.legs.push({r,route:true,a:a[0],b:b[0],ya:a[1]!=null?a[1]:(i===1?r.b:null),yb:und?null:b[1],und,est:!und&&b[2]===1,sa:'',sb:''})}}
-    else for(let i=1;i<r.pts.length;i++){const a=r.pts[i-1],b=r.pts[i];if(a[1]!==b[1])r.legs.push({r,a:a[1],ya:a[0],sa:a[2],b:b[1],yb:b[0],sb:b[2]})}});
+      for(let i=1;i<n;i++){const a=rt[i-1],b=rt[i],und=b[1]==null;r.legs.push({r,route:true,a:a[0],b:b[0],ya:a[1]!=null?a[1]:(i===1?r.b:null),yb:und?null:b[1],und,est:!und&&b[2]===1,seen:b[3]===1,sa:'',sb:''})}}
+    else for(let i=1;i<r.pts.length;i++){const a=r.pts[i-1],b=r.pts[i];if(a[1]!==b[1])r.legs.push({r,a:a[1],ya:a[0],sa:a[2],b:b[1],yb:b[0],sb:b[2],ta:a[4],tb:b[4],est:!!b[3]})}});
   const legs=R.flatMap(r=>r.legs);
   const places=[];R.forEach(r=>{r.pts.forEach(x=>{if(!places.includes(x[1]))places.push(x[1])});(r.p.route||[]).forEach(s=>{if(PL[s[0]]&&!places.includes(s[0]))places.push(s[0])})});
   const t0=Math.floor(Math.min(...R.map(r=>r.s))),t1=Math.ceil(Math.max(...R.map(r=>r.e)));
@@ -148,7 +151,7 @@ function build(id){
   const events=Object.values(evs).sort((a,b)=>a.y0-b.y0),lane=[];events.forEach(e=>{let k=lane.findIndex(y=>y<e.y0);if(k<0)k=lane.length;lane[k]=e.y1;e.row=k});
   const moments=[...eras.filter(e=>e.y0>t0).map(e=>({y:e.y0,a:'The ground changes hands',b:e.n})),...events.map(e=>({y:e.y0,a:e.s,b:'Record Atlas event'}))];
   const kids=R.filter(r=>!r.mi&&(r.f===id||r.m===id)).sort((a,b)=>a.b-b.b);
-  const tEnd=Math.max(...R.map(r=>r.d));
+  const tEnd=Math.max(...R.map(r=>r.d==null?r.b:r.d));
   return{id,f:I[id],R,I,G,tEnd,tiers,legs,places,t0,t1,rest:best,gap:gaps.length?gaps.reduce((a,b)=>a+b,0)/gaps.length:0,widest:widest.length,widestG:widest[0]?widest[0].g:1,eras,events,moments,kids,skipped,dd:S.size?dd:99,
     nAnc:[...S.values()].filter(r=>r<0).length,nDesc:[...S.values()].filter(r=>r>0).length,nMi:S.mi.size,reg}
 }
@@ -166,7 +169,7 @@ function world(m){ // the columns, branches and labels for the sky, ledger and h
   const sfold=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/sch/g,'sk').replace(/ch/g,'k').replace(/[^a-z]/g,'').replace(/^(de|di|da)(?=.{5})/,''),own=sfold(m.f.sur);
   R.forEach(r=>{const w=r.n.split(' ');r.l0=(w.length===2?w[0][0]+'. '+w[1]:r.n)+(r.sur&&sfold(r.sur)!==own?' '+r.sur:'')});
   const cnt={};R.forEach(r=>cnt[r.l0]=(cnt[r.l0]||0)+1);
-  R.forEach(r=>{let l=r.l0;if(cnt[l]>1)l+=' '+r.b;r.l=l;r.bud=r.par?clamp(2+Math.abs(r.x-I[r.par].x)*18,2,9):2;
+  R.forEach(r=>{let l=r.l0;if(cnt[l]>1)l+=' '+rby(r);r.l=l;r.bud=r.par?clamp(2+Math.abs(r.x-I[r.par].x)*18,2,9):2;
     let h=0;for(const ch of r.id)h=(h*31+ch.charCodeAt(0))%97;r.sy=.07+((r.g-1)/Math.max(2,m.G))*.30+((h%9)/9)*.05;r.sx=r.x});
   const span=m.t1-m.t0;m.ppy=span>220?4.6:span>140?6.5:9;
   m.house=houseModel(m);
@@ -180,12 +183,12 @@ function houseModel(m){
   Mb.filter(x=>x.side==='W').sort((a,b)=>a.a-b.a).forEach(x=>{let k=wf.findIndex(f=>f<x.a-.5);if(k<0)k=wf.length;wf[k]=x.b;x.slot=k});
   const free=[];kids.forEach(r=>{const x={r,a:r.s,b:r.e,side:'K'};let k=free.findIndex(f=>f<x.a-.5);if(k<0)k=free.length;free[k]=r.e+.5;x.slot=k;Mb.push(x)});
   const KS=Math.max(1,free.length),WS=Math.max(1,wf.length),caps=[];
-  caps.push({y:X.s,t:'Born'+(X.bp?' in '+X.bp:'')+(par.length?' to '+par.map(p=>p.n.split(' ')[0]).join(' and '):'')});
-  kids.forEach(k=>{const o=I[k.f===X.id?k.m:k.f];caps.push({y:k.b,t:k.n+' is born'+(o?', to '+o.n+' (b. '+o.b+')':'')})});
-  Mb.filter(x=>x.side==='W').forEach(x=>caps.push({y:x.join+.5,t:x.r.n+' (b. '+x.r.b+') joins the house (year inferred from the first child)'}));
-  Mb.filter(x=>x.side!=='K').forEach(x=>{if(x.r.e<X.e+3&&x.r.e>X.s)caps.push({y:x.r.d+.2,t:x.r.n+(x.side==='L'?' (parent)':'')+' dies'})});
-  kids.filter(k=>k.d<X.d).forEach(k=>caps.push({y:k.d+.2,t:k.b===k.d?k.n+' dies in the year of birth':k.n+' dies ('+k.b+'–'+k.d+')'}));
-  caps.push({y:X.d,t:X.n+' dies'});caps.sort((a,b)=>a.y-b.y);
+  caps.push({y:X.s,c:X.bye,t:'Born'+(X.bp&&!X.p.bpe?' in '+X.bp:'')+(par.length?' to '+par.map(p=>p.n.split(' ')[0]).join(' and '):'')});
+  kids.forEach(k=>{const o=I[k.f===X.id?k.m:k.f];caps.push({y:k.b,c:k.bye,t:k.n+' is born'+(o?', to '+o.n+' (b. '+rby(o)+')':'')})});
+  Mb.filter(x=>x.side==='W').forEach(x=>caps.push({y:x.join+.5,c:true,t:x.r.n+' (b. '+rby(x.r)+') joins the house (year inferred from the first child)'}));
+  Mb.filter(x=>x.side!=='K').forEach(x=>{if(x.r.d!=null&&!x.r.dye&&x.r.e<X.e+3&&x.r.e>X.s)caps.push({y:x.r.d+.2,c:x.r.dya,t:x.r.n+(x.side==='L'?' (parent)':'')+' dies'})});
+  kids.filter(k=>k.d!=null&&k.d<X.d&&!k.dye).forEach(k=>caps.push({y:k.d+.2,c:k.dya,t:k.b===k.d&&!k.bye&&!k.dya?k.n+' dies in the year of birth':k.n+' dies ('+rby(k)+'–'+rdy(k)+')'}));
+  if(X.d!=null&&!X.dye)caps.push({y:X.d,c:X.dya,t:X.n+' dies'});caps.sort((a,b)=>a.y-b.y);
   const t0=Math.floor(X.s),t1=Math.min(m.t1,Math.ceil(X.e+3));let best=t0,bn=-1;for(let y=t0;y<=X.e;y++){const n=Mb.filter(x=>y>=x.a&&y<=Math.min(x.b,x.r.e)).length;if(n>=bn){bn=n;best=y}}
   return{X,kids,Mb,KS,WS,caps,t0,t1,rest:best,out:kids.filter(k=>k.d<X.d).length}
 }
@@ -253,7 +256,7 @@ function drawInk(s,t){
     if(!done){c.fillStyle=rgba(col,.35+.25*Math.sin(t*6+r.ph));c.beginPath();c.arc(last[0],last[1],5.5,0,7);c.fill();c.fillStyle=rgba(col,1);c.beginPath();c.arc(last[0],last[1],2.8,0,7);c.fill()}
     else if(!soft){c.strokeStyle=rgba(col,.95);c.lineWidth=1.8;c.beginPath();c.moveTo(last[0]-6,last[1]);c.lineTo(last[0]+6,last[1]);c.stroke()}
     pts.push({r,x:seg[0][0],y:seg[0][1]});
-    if(done)txt(c,(soft?'?':r.d),last[0]+9,last[1]+4,'400 10px "IBM Plex Mono",monospace',MUT(1),'left',HALO())}
+    if(done)txt(c,(soft?'?':rdy(r)),last[0]+9,last[1]+4,'400 10px "IBM Plex Mono",monospace',MUT(1),'left',HALO())}
   const placed=[];c.font='italic 12px '+SERIF;
   for(const q of pts){const lab=q.r.n+' '+(q.r.bye?'c.':'')+q.r.b,w=c.measureText(lab).width,x=q.x+8;let y=q.y+3;for(let k=0;k<6;k++){if(placed.some(p=>x<p[2]&&x+w>p[0]&&y-10<p[3]&&y+3>p[1]))y+=12;else break}
     placed.push([x,y-10,x+w,y+3]);txt(c,lab,x,y,(q.r.id===M.id?'italic 700 13px ':'italic 12px ')+SERIF,INK(1),'left',HALO());hits.push({x:x+w/2,y:y-4,r:Math.max(14,w/2),id:q.r.id})}
@@ -265,7 +268,7 @@ function followInk(){const sc=document.getElementById('sc-ink'),t=V.ink.t,y=INKL
 /* ---- C · Household ---- */
 const wrapText=(c,tt,w)=>{const o=[];let line='';for(const wd of tt.split(' ')){const x=line?line+' '+wd:wd;if(c.measureText(x).width>w&&line){o.push(line);line=wd}else line=x}o.push(line);return o};
 let capKey='';
-function layoutCaps(c,w,ppy){const key=M.id+'|'+w.toFixed(0)+'|'+ppy.toFixed(2);if(key===capKey)return;capKey=key;c.font='400 11.5px '+FONT;let prev=-9e9;M.house.caps.forEach(k=>{k.lines=wrapText(c,Math.floor(k.y)+' · '+k.t,w);k.v=Math.max(k.y,prev+(k.lines.length*13+6)/ppy);prev=k.v})}
+function layoutCaps(c,w,ppy){const key=M.id+'|'+w.toFixed(0)+'|'+ppy.toFixed(2);if(key===capKey)return;capKey=key;c.font='400 11.5px '+FONT;let prev=-9e9;M.house.caps.forEach(k=>{k.lines=wrapText(c,(k.c?'c.':'')+Math.floor(k.y)+' · '+k.t,w);k.v=Math.max(k.y,prev+(k.lines.length*13+6)/ppy);prev=k.v})}
 function drawHouse(s,t){
   const H0=M.house,X0=H0.X,c=s.ctx,W=s.W,H=s.H,rail=H*.46,L=30,ppy=(H-rail)/L,narrow=W<560;
   const hasL=H0.Mb.some(m=>m.side==='L'),cx=narrow?W*(hasL?.30:.2):W*(hasL?.40:.26),right=3.4+.6*(H0.WS-1)+1.25*(H0.KS-1)+.8,u=Math.min(30,(W-cx-18)/right);
@@ -290,14 +293,14 @@ function drawHouse(s,t){
     if(alive){n++;const x=sx(m,t);glow(c,x,rail,col,m.side==='K'?11:9);txt(c,r.l,x,rail-10-((m.side==='K'?m.slot:i+1)%4)*11,'600 10px '+FONT,rgba(col,1),'center',HALO());hits.push({x,y:rail,r:11,id:r.id})}
     else if(t>r.e){const k=ss((t-r.e)/3),x=lerp(sx(m,r.e),narrow?W*(.1+((i*.17)%.8)):cx+HX(m,r.e),k),y=lerp(rail,H*(.07+(i%5)*.05),k);glow(c,x,y,col,k<1?11:8+Math.sin(t+r.ph),lerp(1,.4,k));if(k>.9){txt(c,r.l,x,y-9,'italic 10px '+SERIF,INK(.5),'center',HALO());hits.push({x,y,r:11,id:r.id})}}});
   if(t<=X0.e){glow(c,lx(t),rail,T.ink,17);txt(c,X0.n.split(' ')[0],lx(t),rail-14,'700 12px '+FONT,INK(1),'center',HALO())}
-  else{const k=ss((t-X0.e)/4),y=lerp(rail,H*.1,k);glow(c,lx(X0.e),y,T.ink,14);txt(c,X0.n.split(' ')[0]+' '+X0.b+'–'+X0.d,lx(X0.e),y-12,'italic 12px '+SERIF,INK(1),'center',HALO())}
+  else{const k=ss((t-X0.e)/4),y=lerp(rail,H*.1,k);glow(c,lx(X0.e),y,T.ink,14);txt(c,X0.n.split(' ')[0]+' '+rby(X0)+'–'+rdy(X0),lx(X0.e),y-12,'italic 12px '+SERIF,INK(1),'center',HALO())}
   const cw=cx-(hasL?3.3:.6)*u-14;if(!narrow&&cw>=80)layoutCaps(c,cw,ppy);
   for(const k of H0.caps){if(k.y>t+.01||narrow||cw<80||!k.lines)continue;const y=yOf(k.v);if(y>H+10)continue;const age=t-k.y,a=clamp(1-age/22,0,1)*(age<1?1:.85);if(a<=.04)continue;
     c.save();c.globalAlpha=a;c.fillStyle=rgba(age<1.2?T.atlas:T.muted,1);c.font='400 11.5px '+FONT;c.textAlign='left';k.lines.forEach((ln,i)=>c.fillText(ln,12,y+i*13));c.restore()}
-  if(narrow){const cur=[...H0.caps].reverse().find(k=>k.y<=t+.01);if(cur){c.fillStyle=rgba(T.panel,.9);c.fillRect(0,H-46,W,46);c.font='400 12.5px '+FONT;c.textAlign='left';c.fillStyle=INK(1);wrapText(c,Math.floor(cur.y)+' · '+cur.t,W-24).slice(0,2).forEach((l,i)=>c.fillText(l,12,H-27+i*15))}}
+  if(narrow){const cur=[...H0.caps].reverse().find(k=>k.y<=t+.01);if(cur){c.fillStyle=rgba(T.panel,.9);c.fillRect(0,H-46,W,46);c.font='400 12.5px '+FONT;c.textAlign='left';c.fillStyle=INK(1);wrapText(c,(cur.c?'c.':'')+Math.floor(cur.y)+' · '+cur.t,W-24).slice(0,2).forEach((l,i)=>c.fillText(l,12,H-27+i*15))}}
   let sub='In the house: '+n;txt(c,Math.floor(t),W-12,34,'500 28px "IBM Plex Mono",monospace',INK(.92),'right');txt(c,sub,W-12,52,'400 12px '+FONT,MUT(1),'right');
   if(H0.kids.length){const born=H0.kids.filter(r=>t>=r.s).length,gone=H0.kids.filter(r=>t>r.e).length;txt(c,'Children born '+born+' · lost '+gone,W-12,68,'400 12px '+FONT,MUT(1),'right')}
-  if(H0.kids.length&&t>=X0.d+1){const out=H0.out,after=H0.kids.length-out;banner(c,W,H*.55,clamp((t-X0.d-1)/1.5,0,1),H0.kids.length+(H0.kids.length===1?' child · ':' children · ')+out+' buried before them',after?after+' outlived them; the last of them died in '+Math.max(...H0.kids.filter(k=>k.d>=X0.d).map(k=>k.d)):'None outlived them')}
+  if(H0.kids.length&&t>=X0.d+1){const out=H0.out,after=H0.kids.length-out,unsure=X0.dye||H0.kids.some(k=>k.dye),last=H0.kids.filter(k=>k.d>=X0.d).sort((a,b)=>b.d-a.d)[0];banner(c,W,H*.55,clamp((t-X0.d-1)/1.5,0,1),H0.kids.length+(H0.kids.length===1?' child':' children')+(unsure?'':' · '+out+' buried before them'),unsure?'Not every death year is recorded':after?after+' outlived them; the last of them died in '+rdy(last):'None outlived them')}
 }
 
 /* ---- D · Generations ---- */
@@ -310,7 +313,7 @@ function drawGen(s,t){
   M.tiers.forEach((tier,gi)=>{const y0=TR.top+gi*rowH;if(gi%2===0){c.fillStyle=INK(.04);c.fillRect(0,y0,W,rowH)}
     const a=aliveG[gi+1]||0,mn=Math.min(...tier.map(r=>r.s)),mx=Math.max(...tier.map(r=>r.d));
     txt(c,ROM[gi]||String(gi+1),14,y0+rowH*.32+7,'650 24px '+SERIF,a?INK(1):MUT(.55),'left');
-    if(W>=560){txt(c,mn+'–'+mx,14,y0+rowH*.32+22,'400 9.5px "IBM Plex Mono",monospace',MUT(.8),'left');if(a)txt(c,a+' alive',14,y0+rowH*.32+34,'600 9.5px '+FONT,rgba(T.atlas,1),'left')}});
+    if(W>=560){txt(c,(tier.some(r=>r.s===mn&&r.bye)?'c.':'')+mn+'–'+(tier.some(r=>r.d==null)?'':(tier.some(r=>r.d===mx&&(r.dya||r.dye))?'c.':'')+mx),14,y0+rowH*.32+22,'400 9.5px "IBM Plex Mono",monospace',MUT(.8),'left');if(a)txt(c,a+' alive',14,y0+rowH*.32+34,'600 9.5px '+FONT,rgba(T.atlas,1),'left')}});
   for(const r of R){if(r.mi||t<r.s)continue;const k=ss((t-r.s)/2.4);
     for(const id of [r.f,r.m].filter(x=>M.I[x]&&!M.I[x].mi)){const q=M.I[id],x0=q.tx,y0=q.ty+7,x1=r.tx,y1=r.ty-7,my=(y0+y1)/2;c.strokeStyle=rgba(colOf(r),t<=q.e?.7:.14);c.lineWidth=1.4;c.beginPath();c.moveTo(x0,y0);const N=24;
       for(let i=1;i<=N*k;i++){const u=i/N,v=1-u;c.lineTo(v*v*v*x0+3*v*v*u*x0+3*v*u*u*x1+u*u*u*x1,v*v*v*y0+3*v*v*u*my+3*v*u*u*my+u*u*u*y1)}c.stroke()}}
@@ -325,7 +328,7 @@ function drawGen(s,t){
     if(fo){c.strokeStyle=INK(1);c.lineWidth=2;c.beginPath();c.arc(r.tx,r.ty,13,0,7);c.stroke()}
     hits.push({x:r.tx,y:r.ty,r:13,id:r.id});
     const a=alive?1:.34;if(!narrow||alive||fo){txt(c,r.n.split(' ')[0],r.tx,r.ty+(fo?24:20),(fo?'700 11px ':'600 10.5px ')+FONT,INK(fo?1:a),'center',HALO());
-      if(!narrow)txt(c,(r.bye?'c.':'')+r.s+'–'+(r.dye?'?':(r.d%100<10?'0':'')+(r.d%100)),r.tx,r.ty+(fo?35:31),'400 9px "IBM Plex Mono",monospace',MUT(alive?1:.4),'center',HALO())}}
+      if(!narrow)txt(c,(r.bye?'c.':'')+r.s+'–'+(r.d==null?'':r.dye?'?':(r.dya?'c.':'')+(r.d%100<10?'0':'')+(r.d%100)),r.tx,r.ty+(fo?35:31),'400 9px "IBM Plex Mono",monospace',MUT(alive?1:.4),'center',HALO())}}
   txt(c,Math.floor(t),W-14,36,'500 28px "IBM Plex Mono",monospace',INK(.92),'right');
   const n=R.filter(r=>t>=r.s&&t<=r.e).length,gs=Object.keys(aliveG).length;
   txt(c,gs+' of '+M.G+' generations alive · '+n+' living',W-14,54,'400 12px '+FONT,MUT(1),'right');
@@ -363,7 +366,7 @@ function base(s){
 const iproj=(I,q)=>{const b=I.box;return[I.x+(q[0]-b[0])/(b[1]-b[0])*I.w,I.y+(b[3]-q[1])/(b[3]-b[2])*I.h]};
 const inI=(I,q)=>q[0]>=I.box[0]&&q[0]<=I.box[1]&&q[1]>=I.box[2]&&q[1]<=I.box[3];
 function arc(a,b,sign,n){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,cx=mx-dy*.2*sign,cy=my+dx*.2*sign,o=[];for(let i=0;i<=n;i++){const u=i/n,v=1-u;o.push([v*v*a[0]+2*v*u*cx+u*u*b[0],v*v*a[1]+2*v*u*cy+u*u*b[1]])}return o}
-const placeAt=(r,t)=>{if(r.p.route)return residentAt(r.p,Math.floor(t));let pl=r.pts[0][1];for(const x of r.pts){if(x[0]<=t)pl=x[1]}return pl};
+const placeAt=(r,t)=>{if(r.p.route)return residentAt(r.p,Math.floor(t));if(r.p.dpt&&r.pts.length===1&&t>r.s+1)return null;/* died somewhere not on the map: not shown staying at the birth place */let pl=r.pts[0][1];for(const x of r.pts){if(x[0]<=t)pl=x[1]}return pl};
 function drawRoutes(s,t){
   const c=s.ctx,W=s.W,H=s.H;if(!s.base||s.bkey!==[W,H,M.id,s.dpr,T.dark].join('|'))base(s);
   c.drawImage(s.base,0,0,W,H);
@@ -378,7 +381,7 @@ function drawRoutes(s,t){
       if(!ghost){const ang=Math.atan2(dy,dx);c.fillStyle=rgba(col,1);c.beginPath();c.moveTo(e[0],e[1]);c.lineTo(e[0]-9*Math.cos(ang-.4),e[1]-9*Math.sin(ang-.4));c.lineTo(e[0]-9*Math.cos(ang+.4),e[1]-9*Math.sin(ang+.4));c.fill();
         const nmx=A.in?L.b:L.a;txt(c,(A.in?'to ':'from ')+nmx.split(',')[0]+' ('+(PL[nmx].cn||'')+')',clamp(e[0],10,W-10),e[1]+(e[1]>H/2?-12:16),'italic 11px '+SERIF,rgba(col,1),e[0]>W/2?'right':'left',HALO())}}
     {const qa=ll(L.a),qb=ll(L.b),I=s.insets.find(I=>inI(I,qa)&&inI(I,qb));if(I){const wa=iproj(I,qa),wb=iproj(I,qb);if(Math.hypot(wa[0]-wb[0],wa[1]-wb[1])>3)draw(wa,wb,true)}}
-    if(done&&t-L.yb<10&&A.in&&B.in)txt(c,L.r.n.split(' ')[0]+' '+L.yb,B.x+8,B.y-9-(i%3)*10,'italic 11px '+SERIF,rgba(col,1-(t-L.yb)/10),'left',HALO())});
+    if(done&&t-L.yb<10&&A.in&&B.in)txt(c,L.r.n.split(' ')[0]+' '+(L.tb!=null?L.tb:(L.seen?'by ':L.est?'c.':'')+L.yb),B.x+8,B.y-9-(i%3)*10,'italic 11px '+SERIF,rgba(col,1-(t-L.yb)/10),'left',HALO())});
   const regCol=(n,y)=>{const e=eraAt(n,y);return e&&e.rg?rgC(e.rg):T.hair};
   M.places.forEach(n=>{const P0=pos(n);if(!P0.in)return;const k=cnt[n]||0,col=regCol(n,Math.min(t,M.t1)),r=3+Math.sqrt(k)*3.2;
     if(k){const g=c.createRadialGradient(P0.x,P0.y,0,P0.x,P0.y,r*3);g.addColorStop(0,rgba(col,.4));g.addColorStop(1,rgba(col,0));c.fillStyle=g;c.beginPath();c.arc(P0.x,P0.y,r*3,0,7);c.fill()}
@@ -389,7 +392,9 @@ function drawRoutes(s,t){
   const inPl=Object.values(cnt).filter(x=>x>0).length,n=Object.values(cnt).reduce((a,b)=>a+b,0);
   txt(c,n+' living in '+inPl+' place'+(inPl===1?'':'s'),W-14,54,'400 12px '+FONT,MUT(1),'right',HALO());
   txt(c,'Around '+nm(P[M.id]),14,32,'italic 17px '+SERIF,INK(.95),'left',HALO());
-  const mv=M.legs.filter(L=>t>=L.yb).length;txt(c,M.legs.length?mv+' of '+M.legs.length+' moves on record by now':'No move on record in this family',14,52,'400 12px '+FONT,MUT(1),'left',HALO())
+  const mv=M.legs.filter(L=>t>=L.yb).length;txt(c,M.legs.length?mv+' of '+M.legs.length+' moves on record by now':'No move on record in this family',14,52,'400 12px '+FONT,MUT(1),'left',HALO());
+  const nb=M.R.filter(r=>r.p.bpe).length;
+  if(nb)txt(c,P[M.id].bpe?'Birthplace not recorded for '+(living(P[M.id])?nm(P[M.id]):P[M.id].given)+(nb>1?' and '+(nb-1)+' more':'')+': shown at a relative’s':nb+' shown at a relative’s birthplace, their own not recorded',14,68,'italic 11.5px '+SERIF,MUT(1),'left',HALO())
 }
 
 /* ---- the stages ---- */
@@ -411,8 +416,8 @@ VW.forEach(k=>{const s=V[k];
 function chrome(){
   const f=P[M.id],sk=M.skipped?'No parent link is drawn where the age gap is impossible ('+M.skipped+' here).':'';
   document.querySelectorAll('.plskip').forEach(e=>e.textContent=sk);
-  document.getElementById('pl-stats').innerHTML='<div><b>'+M.G+'</b><span>generation'+(M.G===1?'':'s')+'</span></div><div><b>'+(M.tEnd-M.t0)+'</b><span>years, '+M.t0+'–'+M.tEnd+'</span></div>'+(M.gap?'<div><b>'+Math.round(M.gap)+'</b><span>years between a parent’s birth and a child’s, on average</span></div>':'')+'<div><b>'+M.widest+'</b><span>people in the widest generation ('+(ROM[M.widestG-1]||M.widestG)+')</span></div><div><b>'+(M.nAnc+M.nDesc+1)+'</b><span>people drawn: '+M.nAnc+' ancestor'+(M.nAnc===1?'':'s')+', '+M.nDesc+' descendant'+(M.nDesc===1?'':'s')+(M.dd<99?', trimmed to '+M.dd+' generation'+(M.dd===1?'':'s')+' below':'')+'</span></div>';
-  const rows=M.legs.slice().sort((a,b)=>(a.yb==null?9999:a.yb)-(b.yb==null?9999:b.yb)).map(L=>{if(L.route)return'<tr><td><button class="plink" data-id="'+L.r.id+'"><i style="background:'+colorOf(L.r.p)+'"></i><span>'+esc(nm(L.r.p))+'</span><small>'+esc(yrs(L.r.p))+'</small></button></td><td>'+placeA(L.a)+' → '+placeA(L.b)+' <small>(a stop in the roster\'s route)</small></td><td>'+(L.und?'<span class="wide">date not recorded</span>':'arrived '+(L.est?'about ':'')+L.yb)+'</td></tr>';const w=L.yb-L.ya;return'<tr><td><button class="plink" data-id="'+L.r.id+'"><i style="background:'+colorOf(L.r.p)+'"></i><span>'+esc(nm(L.r.p))+'</span><small>'+esc(yrs(L.r.p))+'</small></button></td><td>'+placeA(L.a)+' <small>('+L.sa+', '+L.ya+')</small> → '+placeA(L.b)+' <small>('+L.sb+', '+L.yb+')</small></td><td>'+(w>10?'<span class="wide">'+w+' years apart · stops in between not recorded</span>':w+' years')+'</td></tr>'}).join('');
+  document.getElementById('pl-stats').innerHTML='<div><b>'+M.G+'</b><span>generation'+(M.G===1?'':'s')+'</span></div><div><b>'+(M.tEnd-M.t0)+'</b><span>years, '+(M.R.some(r=>r.s===M.t0&&r.bye)?'c.':'')+M.t0+'–'+(M.R.some(r=>r.d===M.tEnd&&(r.dya||r.dye))?'c.':'')+M.tEnd+'</span></div>'+(M.gap?'<div><b>'+Math.round(M.gap)+'</b><span>years between a parent’s birth and a child’s, on average</span></div>':'')+'<div><b>'+M.widest+'</b><span>people in the widest generation ('+(ROM[M.widestG-1]||M.widestG)+')</span></div><div><b>'+(M.nAnc+M.nDesc+1)+'</b><span>people drawn: '+M.nAnc+' ancestor'+(M.nAnc===1?'':'s')+', '+M.nDesc+' descendant'+(M.nDesc===1?'':'s')+(M.dd<99?', trimmed to '+M.dd+' generation'+(M.dd===1?'':'s')+' below':'')+'</span></div>';
+  const rows=M.legs.slice().sort((a,b)=>(a.yb==null?9999:a.yb)-(b.yb==null?9999:b.yb)).map(L=>{if(L.route)return'<tr><td><button class="plink" data-id="'+L.r.id+'"><i style="background:'+colorOf(L.r.p)+'"></i><span>'+esc(nm(L.r.p))+'</span><small>'+esc(yrs(L.r.p))+'</small></button></td><td>'+placeA(L.a)+' → '+placeA(L.b)+' <small>(a stop in the roster\'s route)</small></td><td>'+(L.und?'<span class="wide">date not recorded</span>':'arrived '+(L.seen?'by ':L.est?'about ':'')+L.yb)+'</td></tr>';const w=L.yb-L.ya;return'<tr><td><button class="plink" data-id="'+L.r.id+'"><i style="background:'+colorOf(L.r.p)+'"></i><span>'+esc(nm(L.r.p))+'</span><small>'+esc(yrs(L.r.p))+'</small></button></td><td>'+placeA(L.a)+' <small>('+L.sa+', '+L.ta+')</small> → '+placeA(L.b)+' <small>('+L.sb+', '+L.tb+')</small></td><td>'+(/[c?]/.test(''+L.ta+L.tb)?'about ':'')+(w>10?'<span class="wide">'+w+' years apart · stops in between not recorded</span>':w+' years')+'</td></tr>'}).join('');
   document.getElementById('pl-moves').innerHTML='<thead><tr><th>Person</th><th>Move, and the record on each side</th><th>Window</th></tr></thead><tbody>'+(rows||'<tr><td colspan="3">No move on record in this family.</td></tr>')+'</tbody>'
 }
 function ensure(){if(M&&M.id===st.focus)return;stop();M=build(st.focus);world(M);capKey='';chrome();VW.forEach(k=>{const r=rangeOf(k),s=V[k];s.min=r[0];s.max=r[1];s.t=r[2];s.rg.min=r[0];s.rg.max=r[1];s.rg.step=.05;s.base=null})}

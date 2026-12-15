@@ -1,6 +1,13 @@
 {
  "_about": "Place strings decided by hand, each with its reason. 'places' is keyed by the string as printed; 'by_ground_town' by the town that data/era/ground.tsv names in its reason column for a string it left without a point; 'exclude' lists strings that must stay unplaced. A 'gazetteer' decision names the Record Atlas's GeoNames gazetteer (read only) and must match exactly one place, or the builder stops. The Atlas is never written to; a place it lacks is reported in tree.report.json, not added.",
  "places": {
+  "Gulpilhares, Vila Nova de Gaia": {
+   "gazetteer": [
+    "Gulpilhares",
+    "PT"
+   ],
+   "why": "the place of death the death certificate gives, in the register's own words (died: «at home at Rua Nova das Marinhas 82, Gulpilhares, Vila Nova de Gaia»); the only Gulpilhares in Portugal in the gazetteer"
+  },
   "Bermondsey": {
    "gazetteer": [
     "Bermondsey",

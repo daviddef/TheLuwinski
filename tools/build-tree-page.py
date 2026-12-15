@@ -18,6 +18,11 @@ report holds a count. Nobody with `no_death_recorded` is drawn on the strength o
 born in the last 110 years: not drawn). The English line is drawn only for its twenty-six hand-written people (all born before 1900); the 79 relatives it
 names without a page of their own have no sex, no place and, mostly, no death, and are not drawn. The raw register harvest is never read.
 
+A PLACE OF DEATH AND AN EXACT YEAR ARE STATED ONLY WHERE THE RECORD HAS THEM (family-tree-page 1.7.4). A place of death comes from the register's death event (or, where
+the archive's correction of the death names another place, from the correction: DEATH_PLACE_AS_CORRECTED), or from the English line's `died` text (EN_PLACES). Never from
+a burial, a residence or a birth place. With none, tree.json says `dpu` (and `dpt` where the record names one the map cannot place). A year the record gives as approximate,
+bounded ("before", "between") or from a burial or baptism is `bye` / `dya` ("c."); `dye` ("?") means only that no year of death is recorded.
+
 COLOUR is the archive's own family (site/src/data/families.json: the surname line a person is declared in), not a surname spelling. Which spellings are one
 name is the Record Atlas catalogue's to say (surname-variants skill); this builder keeps no list of them and the catalogue's `sk` key is not used.
 
@@ -57,6 +62,16 @@ def full_date(s):
     if m: return m.group(2).lower() in MONTHS and 1 <= int(m.group(1)) <= 31
     return bool(FULLDATE[2].match(s))
 NOW = datetime.date.today().year
+# Is a date, as the record prints it, anything but an exact year: qualified, doubted, bounded or one of two years? Only the part before the first comma or semicolon is
+# read (what follows is place and circumstance: «deported to ...»). The converter is given such a year as «ABT 1923», so it writes `bye` / `dya` itself.
+APPROX = re.compile(r"\?|\bc\.|\b(abt|about|circa|est|cal|bef|before|aft|after|bet|between|um|probably|possibly)\b|\b(1[5-9]\d\d|20\d\d)\s*(or|[-–/])\s*(1[5-9]\d\d|20\d\d)\b", re.I)
+def approx(s): return bool(APPROX.search(re.split(r"[,;]", str(s or ""))[0]))
+# The register's `died` says no death is on record (a deportation year stands in): no place of death is claimed and the year is not a year of death.
+NOT_DOCUMENTED = re.compile(r"not documented", re.I)
+# Where the archive's correction of a death names the place, it outranks the family tree's death event. The words must still be in the register's `died`, or the build stops.
+DEATH_PLACE_AS_CORRECTED = {
+    "9500002": "Gulpilhares, Vila Nova de Gaia",     # death certificate, supplied 27 September 2026; the tree's death event says Porto
+}
 
 def jl(path): return json.load(io.open(path, encoding="utf-8"))
 def run(args):
@@ -145,37 +160,54 @@ def register_selection(reg):
     return drawn, c
 
 def english_years(p):
-    """(birth year, birth estimated, death year, death estimated) from the line's own `dates` and `born` / `died` strings."""
+    """(birth year, birth approximate, death year, death approximate) from the line's own `dates`, `born` and `died` strings. A death year is None only when the record
+    gives none (the converter then estimates one and marks it `dye`); a year that is given but is not exact is approximate (`dya`)."""
     d, born, died = (p.get("dates") or "").strip(), p.get("born") or "", p.get("died") or ""
-    by = bye = dy = dye = None
+    by = bya = dy = dya = None
     m = re.match(r"^(?:b\. )?(c\.? ?)?(\d{4})(?:\s*[–-]\s*(c\.? ?)?(\d{4}))?(.*)$", d)
     if m:
-        by, bye = int(m.group(2)), bool(m.group(1))
-        if m.group(4): dy, dye = int(m.group(4)), bool(m.group(3)) or "probably" in (m.group(5) or "")
-    if by is not None and re.search(r"baptis|bapt", born, re.I): bye = True
+        by, bya = int(m.group(2)), bool(m.group(1))
+        if m.group(4): dy, dya = int(m.group(4)), bool(m.group(3)) or "probably" in (m.group(5) or "")
+    if by is not None and re.search(r"baptis|bapt|\bc\.\s*\d|\babout\b|\bcirca\b|\?", born, re.I): bya = True
     if dy is None and not re.match(r"(not |after|between)", died, re.I):
         m = re.match(r"^(?:\d{1,2} \w+ |Q\d )?(\d{4})\b", died)
-        if m: dy, dye = int(m.group(1)), False
-    return by, bool(bye), dy, bool(dye)
+        if m: dy, dya = int(m.group(1)), False
+    # «..., buried at Aldenham» dates the burial; «(probably)» doubts it; EN_DEATH_YEAR_UNSURE is what the line says elsewhere on the page
+    if dy is not None and (re.search(r"\bburied\b|\bburial\b|probably|\bbetween\b|\bc\.", died, re.I) or p.get("slug") in EN_DEATH_YEAR_UNSURE): dya = True
+    return by, bool(bya), dy, bool(dya)
 
-# the English line's places, as the line's own born / died text gives them (the strings the place rules below resolve); None = the line names no single place
+# the line's own gap says the year cannot be settled: «the Q3 1863 entry, which cannot be separated from the 1865 one on the index alone»
+EN_DEATH_YEAR_UNSURE = {"martha-giddings"}
+
+# the English line's places, (born, died), as the line's own born / died text gives them (the strings the place rules below resolve); None = the line names no single place.
+# A death place is NOT given here where the line's only place is a burial (william-hawkins, mary-appleyard, robert-larkin, mary-burch: «buried at Aldenham»; william-field-1802:
+# «A William Field of Weston is buried»), a registration the line words as one (caroline-wallis: «registered at Hitchin») or a place the line says it does not know
+# (george-william-castle-1862: «the place and cause are not known»).
 EN_PLACES = {
  "henry-robert-wear": ("Bermondsey", "Johannesburg"), "martha-maud-castle": ("Baldock", "Johannesburg"),
  "robert-wear": ("Bermondsey", "Southwark"), "emma-hawkins-1859": ("Aldenham", "Hitchin"),
- "george-william-castle-1862": ("Hitchin", "Hitchin"), "caroline-wallis": ("Weston, Hertfordshire", "Hitchin"),
+ "george-william-castle-1862": ("Hitchin", None), "caroline-wallis": ("Weston, Hertfordshire", None),
  "joseph-wallis-1827": ("Weston, Hertfordshire", "Hitchin"), "sarah-field-1829": ("Weston, Hertfordshire", "Hitchin"),
  "william-wallis-1807": ("Weston, Hertfordshire", None), "mary-foster-1806": ("Wallington, Hertfordshire", None),
- "william-field-1802": ("Weston, Hertfordshire", "Weston, Hertfordshire"), "elizabeth-phillips-1798": ("Weston, Hertfordshire", None),
+ "william-field-1802": ("Weston, Hertfordshire", None), "elizabeth-phillips-1798": ("Weston, Hertfordshire", None),
  "william-wear": (None, None), "sarah-bloom": (None, None), "john-hawkins-1819": ("Aldenham", None), "emma-larkin-1822": ("Aldenham", None),
  "george-castle-1840": ("Baldock", "Hitchin"), "martha-giddings": ("Baldock", "Hitchin"), "james-giddins": ("Baldock", None),
  "elizabeth-giddins": (None, None), "john-wear": (None, None), "elizabeth-wear": (None, None),
- "william-hawkins": (None, "Aldenham"), "mary-appleyard": (None, "Aldenham"), "robert-larkin": (None, "Aldenham"), "mary-burch": (None, "Aldenham"),
+ "william-hawkins": (None, None), "mary-appleyard": (None, None), "robert-larkin": (None, None), "mary-burch": (None, None),
 }
 EN_SEX = lambda rel: "F" if re.search(r"mother$", rel or "") else ("M" if re.search(r"father$", rel or "") else "U")   # the line's own word for the person (grandfather, great-grandmother); never read off a given name
 
 # ---------------------------------------------------------------- people -> a small GEDCOM
+def register_bya(p):
+    return p.get("by") is not None and (p.get("byq") is not None or approx(p.get("born")))      # byq: tools/build-register.py's qualifier()
+def no_year_of_death(p):
+    """`dy` is not a year of death at all (`dye`): the death is not documented (a deportation year stands in), or the record gives only a year the person died AFTER."""
+    return p.get("dy") is not None and bool(NOT_DOCUMENTED.search(p.get("died") or "") or p.get("dyq") == "after")
+def register_dya(p):
+    return p.get("dy") is not None and not no_year_of_death(p) and (p.get("dyq") is not None or approx(p.get("died")))
+
 def build_people(reg, eng):
-    """-> list of dict(id, name, given, sur, sex, by, dy, bp, dp, resi[], slug, fam_hint, kind) and relations (parents, spouses)."""
+    """-> list of dict(id, name, given, sur, sex, by, dy, bya, dya, noyear, nodeath, bp, dp, resi[], slug, src, p) and relations (parents, spouses)."""
     drawn, counts = register_selection(reg)
     pe = []
     for rid, p in drawn.items():
@@ -185,20 +217,26 @@ def build_people(reg, eng):
         resi = []
         for f in facts:
             if okplace(f.get("place")) and (f.get("ty") in ("RESI", "CENS", "IMMI", "EMIG") or re.match(r"(Residence|Immigration|Emigration|Census)", f.get("t") or "")):
-                yy = re.search(r"(1[5-9]\d\d|20[0-2]\d)", f.get("date") or ""); resi.append((yy.group(1) if yy else "", f["place"]))
-        dplace = place("DEAT") or place("BURI")
-        if re.search(r"not documented", p.get("died") or "", re.I): dplace = resi[-1][1] if resi else None   # the archive says the death is not documented: no death place is claimed
+                yy = re.search(r"(1[5-9]\d\d|20[0-2]\d)", f.get("date") or "")
+                resi.append((("ABT " if approx(re.sub(r"^(From|To) ", "", f.get("date") or "")) else "") + yy.group(1) if yy else "", f["place"]))
+        died = p.get("died") or ""
+        nodeath = bool(NOT_DOCUMENTED.search(died))
+        dplace = place("DEAT")                                        # the death event only: a burial place is not a place of death, and neither is a residence
+        if rid in DEATH_PLACE_AS_CORRECTED:
+            dplace = DEATH_PLACE_AS_CORRECTED[rid]
+            if dplace not in died: sys.exit("DEATH_PLACE_AS_CORRECTED: the register's died text for %s no longer says %r; decide the place again" % (rid, dplace))
+        if nodeath: dplace = None                                     # the archive says the death is not documented: no death place is claimed
         given = clean_given(p.get("first")) or clean_given(re.sub(r"\([^)]*\)", " ", p["name"]).rsplit(" ", 1)[0])
         pe.append(dict(id=rid, name=p["name"], given=given, sur=surname_of(p), sex=p.get("sex") if p.get("sex") in ("M", "F") else "U",
-                       by=p.get("by"), dy=p.get("dy"), byq=p.get("byq"), dyq=p.get("dyq"), died=p.get("died") or "",
+                       by=p.get("by"), dy=p.get("dy"), bya=register_bya(p), dya=register_dya(p), noyear=no_year_of_death(p), nodeath=nodeath,
                        bp=place("BIRT"), dp=dplace, resi=resi, slug=p["slug"], src="register", p=p))
     eng_ids = {}
     for p in eng["people"]:
-        by, bye, dy, dye = english_years(p)
+        by, bya, dy, dya = english_years(p)
         bpl, dpl = EN_PLACES.get(p["slug"], (None, None))
         parts = p["name"].split()
         pe.append(dict(id="E-" + p["slug"], name=p["name"], given=" ".join(parts[:-1]), sur=parts[-1], sex=EN_SEX(p.get("rel")), by=by, dy=dy,
-                       byq="circa" if bye else None, dyq="circa" if dye else None, died=p.get("died") or "", bp=bpl, dp=dpl, resi=[], slug=p["slug"], src="english", p=p))
+                       bya=bya, dya=dya, noyear=False, nodeath=False, bp=bpl, dp=dpl, resi=[], slug=p["slug"], src="english", p=p))
         eng_ids[p["slug"]] = "E-" + p["slug"]
     by_id = {x["id"]: x for x in pe}
     slug_id = {x["slug"]: x["id"] for x in pe}
@@ -252,11 +290,11 @@ def write_ged(pe, parents, spouses, path):
         out += ["0 @%s@ INDI" % x["id"], "1 NAME %s /%s/" % (gedname(x["given"]), gedname(x["sur"])), "1 SEX %s" % x["sex"]]
         if x["by"] is not None or x["bp"]:
             out.append("1 BIRT")
-            if x["by"] is not None: out.append("2 DATE %d" % x["by"])
+            if x["by"] is not None: out.append("2 DATE %s%d" % ("ABT " if x["bya"] else "", x["by"]))
             if x["bp"]: out.append("2 PLAC %s" % x["bp"])
         if x["dy"] is not None or x["dp"] or x["src"] == "english":
             out.append("1 DEAT")
-            if x["dy"] is not None: out.append("2 DATE %d" % x["dy"])
+            if x["dy"] is not None: out.append("2 DATE %s%d" % ("ABT " if x["dya"] else "", x["dy"]))
             if x["dp"]: out.append("2 PLAC %s" % x["dp"])
         elif x["src"] == "register" and x["by"] is not None and x["by"] <= LONG_DEAD and not x["p"].get("no_death_recorded"):
             out.append("1 DEAT")           # the tree marks them deceased and they were born long ago; no date is invented here
@@ -417,8 +455,7 @@ def build(a):
     t["lines"] = [{"sur": fam_label[s], "host": HOST} for s in top] + [{"sur": "Other", "host": HOST}]
     t["meta"].update({"rowLabel": "Family line", "lineLabel": "Family line"})
     drop_conflicts(t, tree)
-    keep_death_place(t, pe)
-    flag_estimates(t, pe)
+    mark_unrecorded_deaths(t, pe)
     add_full_dates(t, pe)
     add_correction_counts(t, pe)
     canvas = add_everyone_else(t, reg)
@@ -451,29 +488,24 @@ def drop_conflicts(t, tree):
     if t.get("focus") in bad: t["focus"] = t["people"][0]["id"]
     print("conflicts: %d people whose death is before their birth, or over 110 years later, are not drawn" % len(bad))
 
-def keep_death_place(t, pe):
-    """The converter takes a later residence as the place of death (a move). A death place the record states and the place map resolves is the place of death."""
-    by = {x["id"]: x for x in pe}; pm = jl(os.path.join(OUT, "place_map.json")); n = 0
-    for p in t["people"]:
-        src = by.get(p["id"]); r = pm.get((src or {}).get("dp") or "")
-        if r and r.get("lat") is not None and r.get("name") and r["name"] != p["dp"]: p["dp"] = r["name"]; n += 1
-    print("death places: %d put back to the recorded place of death" % n)
-
-def flag_estimates(t, pe):
-    """Mark as estimated what the source says is approximate, and do not let the converter's +75 years carry a deported person past the deportation."""
-    by = {x["id"]: x for x in pe}; n = 0
+def mark_unrecorded_deaths(t, pe):
+    """Where `dy` is no year of death (no_year_of_death), `dye`, never `dya`. Where the register says the death is not documented the converter has already drawn no
+    place of death (`dpu`); the person's last recorded residence is carried as the last stop of a route (two stops, no arrival year, which the viewer calls no place of
+    death), unless the converter drew a route from a dated residence. Nothing else is changed after conversion: `dp`, `dpu`, `dpt` and `bye` / `dya` are the converter's."""
+    by = {x["id"]: x for x in pe}; pm = jl(os.path.join(OUT, "place_map.json")); n = r = 0
     for p in t["people"]:
         x = by.get(p["id"])
         if not x: continue
-        if x.get("byq") == "circa" and x["by"] is not None: p["bye"] = True; n += 1
-        if x.get("dyq") in ("circa", "before") and x["dy"] is not None: p["dye"] = True; n += 1
-        if x["src"] == "register" and x["dy"] is not None and re.search(r"not documented|deport", x["died"], re.I): p["dye"] = True; n += 1
-    print("estimates: %d years flagged as approximate" % n)
+        if x["noyear"]: p["dye"] = True; p.pop("dya", None); n += 1
+        if not x["nodeath"]: continue
+        last = (pm.get(x["resi"][-1][1]) or {}).get("name") if x["resi"] else None
+        if p.get("dpu") and not p.get("route") and last and last != p["bp"]: p["route"] = [[p["bp"], None, 0], [last, None, 0]]; r += 1
+    print("unrecorded deaths: %d years marked as no year of death, %d last residences carried as the last stop" % (n, r))
 
 def add_full_dates(t, pe):
     """Optional per-person `bd` / `dd` in tree.json (16 November 2026, as TheLerena 78a663b9): the person's own `born` / `died` string, byte for byte, which is what the
     person page prints, and ONLY where it is a full date (see full_date). `t["people"]` holds only the people drawable() let through (never living, never named-only, never a
-    placeholder) and not the conflicts, so a living person never carries one. `by` / `dy` and `bye` / `dye` still carry the year and its approximation."""
+    placeholder) and not the conflicts, so a living person never carries one. `by` / `dy` and `bye` / `dya` / `dye` still carry the year and its approximation."""
     by = {x["id"]: x for x in pe}; nb = nd = 0
     for p in t["people"]:
         src = (by.get(p["id"]) or {}).get("p") or {}
@@ -500,7 +532,7 @@ def add_everyone_else(t, reg):
     checker ignore. Two shapes:
       the dead people the maps skip (a surname-index entry, an undated or unplaced death, a death with no year) and the placeholders (records that stand for nobody: an unnamed
       spouse or parent the source tree held a slot for; `ph: true` marks them):
-          {id, sex, given, sur, by, dy, bye, dye, father, mother, spouse, kids}, no place, no page
+          {id, sex, given, sur, by, dy, bye, dya, dye, father, mother, spouse, kids}, no place, no page (the flags as for a drawn person)
       the living and named-only (the register's `living` / `bare`) and the people with no death recorded who are not long dead (David's yes, 17 November 2026):
           {id, sex, given, sur, father, mother, spouse, kids, living: true}: NAME AND FAMILY ONLY, which is what their own pages print, with no date, place or page. A named-only person
           (the subject) carries his parents only, as his page does.
@@ -548,8 +580,9 @@ def add_everyone_else(t, reg):
             row = dict(id=i, sex=sex, given=given, sur=sur); row.update(links(i, k == "bare")); row["living"] = True
         else:
             row = dict(id=i, sex=sex, given=given, sur=sur, by=p.get("by"), dy=p.get("dy"))
-            if p.get("byq") == "circa" and p.get("by") is not None: row["bye"] = True
-            if p.get("dyq") in ("circa", "before") and p.get("dy") is not None: row["dye"] = True
+            if register_bya(p): row["bye"] = True
+            if register_dya(p): row["dya"] = True
+            if no_year_of_death(p): row["dye"] = True
             row.update(links(i))
             if k == "placeholder": row["ph"] = True
         undrawn.append(row)

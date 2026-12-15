@@ -6,6 +6,10 @@
  "undated_dropped": 9,
  "birth_year_estimated": 10,
  "death_year_estimated": 20,
+ "birth_year_approximate": 17,
+ "death_year_approximate": 8,
+ "death_place_not_drawn": 42,
+ "death_place_words_only": 0,
  "placed_from_relative": 26,
  "dropped_unplaced": 2,
  "unresolved_places": {
@@ -45,8 +49,8 @@
   "place_strings_settled_before_converter": 102,
   "how_placed": {
    "place-additions.json (by the town ground.tsv names)": 49,
-   "ground.tsv + towns.tsv (the town itself)": 34,
-   "place-additions.json (this string)": 12,
+   "ground.tsv + towns.tsv (the town itself)": 33,
+   "place-additions.json (this string)": 13,
    "ground.tsv + towns.tsv, drawn 'near' the town": 6,
    "ground.tsv district + the one GeoNames village within 40 km": 1
   },
