@@ -477,6 +477,9 @@ const full = title === SITE ? SITE : title + ' \u2014 ' + SITE;
     No dates, no records, no photograph. The archive's own living subject is named with his parents only. A removal
     request is honoured within days, without argument and without requiring a reason.</p>
     <p>Every claim carries a confidence and a source. Corrections are the most valuable thing you can send.</p>
+    {/* 15 Dec 2026 (menu plan 1a): the footer carried Privacy alone; the other seven archives link Sources, Method,
+        Open questions and Corrections here too, so a reader on a Luwinski page had no footer route to them. */}
+    <p><a href={base + '/sources/'}>Sources</a> · <a href={base + '/method/'}>Method</a> · <a href={base + '/open-questions/'}>Open questions</a> · <a href={base + '/corrections/'}>Corrections</a></p>
     <p><a href={base + '/privacy/'}>Privacy</a> — what a reader's browser loads, and who sees it.</p>
     {/* The siblings pass this component `thisArchive?.counter` out of the kit's
         archives.json. This archive is deliberately not in that file (see the
