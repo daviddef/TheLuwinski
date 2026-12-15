@@ -1,0 +1,41 @@
+{
+ "_why": "The Spine's rows (16 December 2026): the typed words of each generation. The years and the birth places are read from register.json by `person`, so nothing is typed twice. The line stops at Kurt on purpose: the generation below him is a living person and is not drawn (see src/pages/direct-line.astro and story.astro). `showDied` marks the one row whose death year is read from the register; the others carry the story's own wording (the story gives no date of death for Jacob Leibholz, deliberately).",
+ "rows": [
+  {
+   "gen": "1",
+   "name": "Jacob Leibholz",
+   "spouse": "H—— née Pollnow",
+   "note": "Named once, as Sally’s parents, in the Schubin marriage entry of 1874. His dates are not known, and nor is her place of origin. Hammerstein, where their son was born and living, is the place the story infers for them. Nothing here rests on more than that one entry.",
+   "confidence": "Inferred"
+  },
+  {
+   "gen": "2",
+   "name": "Sally Leibholz",
+   "spouse": "Friederike Schmul",
+   "person": "sally-leibholz",
+   "confidence": "Documented",
+   "note": "Born at Hammerstein. His wife was of Schubin; their marriage entry is at Schubin, 1874.",
+   "spousePerson": "friederike-schmul-leibholz"
+  },
+  {
+   "gen": "3",
+   "name": "Jacob Leibholz",
+   "spouse": "Auguste Luwinski",
+   "person": "jacob-leibholz",
+   "spousePerson": "auguste-lizzy-luwinski-fricke",
+   "confidence": "Documented",
+   "note": "Born at Schubin. His wife was of Sauerbaum, East Prussia (the Luwinski and Thimm of the Ermland), and the two lines meet in Berlin here. He was deported from Berlin to Auschwitz on 26 February 1943. The story gives no date of his death, and this page gives none."
+  },
+  {
+   "gen": "4",
+   "name": "Kurt Israel Luwinski",
+   "spouse": "Ivone de Figueiredo",
+   "person": "kurt-israel-luwinski",
+   "spousePerson": "ivone-mota-yvonne-figueiredo-de-witt",
+   "confidence": "Documented",
+   "diedPlace": "Johannesburg",
+   "note": "Born at Berlin. His wife was of Lourenço Marques.",
+   "showDied": true
+  }
+ ]
+}

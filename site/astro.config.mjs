@@ -28,6 +28,8 @@ const redirects = {
 redirects['/roots'] = '/tree/';
 /* 23 November 2026 (the leftovers). The Deep dives hub listed ONE study, The DNA, and is gone; its address keeps answering and goes to that study. */
 redirects['/research/deep-dives'] = '/dna/';
+/* 16 December 2026 (menu plan 1b). The Name page is at the estate's address, /name/; the old /names/ keeps answering and goes there. */
+redirects['/names'] = '/name/';
 
 export default defineConfig({
   site: 'https://luwinski.defranceski.com',

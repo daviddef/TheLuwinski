@@ -130,7 +130,7 @@
     {
       "slug": "wear", "name": "Wear",
       "register": [], "register_ids": [], "english": ["Wear"], "tree": ["Wear"],
-      "forms": [], "forms_src": ["Her names", "/names/"], "forms_from_other": "The Wear family", "lanes": null,
+      "forms": [], "forms_src": ["Her names", "/name/"], "forms_from_other": "The Wear family", "lanes": null,
       "notes": [],
       "pages": [["Leonard Wear", "/leonard/"], ["Where the Wear line stands", "/wear-line/"], ["The DNA", "/dna/"], ["The tree", "/tree/"], ["Status", "/status/"]]
     },
@@ -158,10 +158,10 @@
     {
       "slug": "giddins", "name": "Giddins",
       "register": [], "register_ids": [], "english": ["Giddins", "Giddings"], "tree": ["Giddins", "Giddings"],
-      "forms": [], "forms_src": ["Her names", "/names/"], "forms_from_other": "Giddins / Giddings",
+      "forms": [], "forms_src": ["Her names", "/name/"], "forms_from_other": "Giddins / Giddings",
       "lanes": null,
       "notes": [],
-      "pages": [["What has been read", "/searched/"], ["Her names", "/names/"], ["The tree", "/tree/"]]
+      "pages": [["What has been read", "/searched/"], ["Her names", "/name/"], ["The tree", "/tree/"]]
     },
     {
       "slug": "larkin", "name": "Larkin",
@@ -173,10 +173,10 @@
     {
       "slug": "figueiredo", "name": "Figueiredo",
       "register": ["Figueiredo"], "register_ids": [], "english": [], "tree": ["Figueiredo"],
-      "forms": [], "forms_src": ["Her names", "/names/"], "forms_from_names": {"person": "Ivone de Figueiredo", "kind": "maiden"},
+      "forms": [], "forms_src": ["Her names", "/name/"], "forms_from_names": {"person": "Ivone de Figueiredo", "kind": "maiden"},
       "lanes": null,
       "notes": [],
-      "pages": [["Ivone", "/ivone/"], ["Mozambique", "/mozambique/"], ["Her names", "/names/"], ["Nineteen forty-eight", "/1948/"], ["The tree", "/tree/"]]
+      "pages": [["Ivone", "/ivone/"], ["Mozambique", "/mozambique/"], ["Her names", "/name/"], ["Nineteen forty-eight", "/1948/"], ["The tree", "/tree/"]]
     },
     {
       "slug": "schmul", "name": "Schmul",
@@ -195,9 +195,9 @@
     {
       "slug": "wallis", "name": "Wallis",
       "register": [], "register_ids": [], "english": ["Wallis"], "tree": ["Wallis"],
-      "forms": [], "forms_src": ["Her names", "/names/"], "forms_from_other": "Caroline Wallis (not Walls)", "lanes": null,
+      "forms": [], "forms_src": ["Her names", "/name/"], "forms_from_other": "Caroline Wallis (not Walls)", "lanes": null,
       "notes": [],
-      "pages": [["What has been read", "/searched/"], ["The DNA", "/dna/"], ["Her names", "/names/"], ["The tree", "/tree/"]]
+      "pages": [["What has been read", "/searched/"], ["The DNA", "/dna/"], ["Her names", "/name/"], ["The tree", "/tree/"]]
     }
   ]
 }
