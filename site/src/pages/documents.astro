@@ -1,0 +1,18 @@
+---
+/* Documents: the papers this archive shows whole, oldest first. The same files as the Gallery (src/data/plates.json, doc: true),
+   read here as a list. Register entries, Kurt's licence, permit and passport, a 1940 marriage form and one law. */
+import Base from "../layouts/Base.astro";
+import Documents from "@daviddef/archive-kit/components/Documents.astro";
+import { u } from "../lib/url.js";
+import plates from "../data/plates.json";
+const yr = (s) => +(String(s).match(/\d{4}/) || [9999])[0];
+const rows = plates.filter((p) => p.doc).sort((a, b) => yr(a.when) - yr(b.when))
+  .map((p) => ({ year: p.when, title: p.title, what: p.alt, href: "/" + p.f, source: p.kind }));
+---
+<Base title="Documents" noAutolink={true}
+  subtitle={`Research · ${rows.length} papers shown whole`}
+  lede="An archive that only summarises its documents is asking to be trusted. These are shown whole, so you can disagree with what has been made of them.">
+  <p>Each title opens the full-size picture. The page that reads each one is linked from <a href={u("/gallery/")}>the Gallery</a>,
+  and <a href={u("/snapshots/")}>Snapshots</a> shows the index leaves and handwriting studies that sit behind them.</p>
+  <Documents rows={rows} u={u} />
+</Base>

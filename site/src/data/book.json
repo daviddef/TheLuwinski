@@ -316,6 +316,16 @@
           "blurb": "The record pages behind the readings, with where each one is."
         },
         {
+          "path": "/documents/",
+          "title": "Documents",
+          "blurb": "The papers this archive shows whole, oldest first: register entries, Kurt's licence, permit and passport, a law."
+        },
+        {
+          "path": "/gallery/",
+          "title": "Gallery",
+          "blurb": "Every picture the archive shows, in one sheet, with the page that reads it."
+        },
+        {
           "path": "/open-questions/",
           "title": "Open questions",
           "blurb": "Things this archive cannot answer yet, in the order they are worth attacking."
