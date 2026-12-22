@@ -43,6 +43,7 @@ HAND_EDITED = {
     # site/src/data: the narrative pages' own content
     "site/src/data/book.json",               # the book's order, part titles, one-line blurbs and part introductions (17 Oct 2026)
     "site/src/data/story.json",              # the family story (/story/): every paragraph typed by hand, graded, kit contract (25 Oct 2026)
+    "site/src/data/plates.json",             # the Gallery and Documents pages: file, title, kind, year, page (16 Dec 2026); alt text is each page's own
     "site/src/data/spine.json",              # the Spine (/direct-line/): the typed words of each generation down to Kurt; years and places are read from the register (16 Dec 2026)
     "site/src/data/flag-countries.json",     # the ribbon flags: this archive's country today for a card's place, with its evidence (27 Oct 2026)
     "site/src/data/place-rows.json",         # /corrections/: the places the corrections text may link, each to its own page here (kit placeIndex)

@@ -26,6 +26,8 @@ export const RESEARCH = [
       { href: "/sources", label: "Sources", asks: "What does this stand on, and where do I check?", atlas: true },
       { href: "/method", label: "Method", asks: "What would make you believe or not believe this?" },
       { href: "/snapshots", label: "Snapshots", asks: "What does the page behind a reading look like?" },
+      { href: "/documents", label: "Documents", asks: "What is reproduced whole, and what does it say?" },
+      { href: "/gallery", label: "Gallery", asks: "What do the pages themselves look like?" },
       { href: "/status", label: "Status", asks: "Where does every open thread stand, and when did it last move?" },
       { href: "/dna", label: "The DNA", asks: "What the DNA says: a test the paper record set for itself, and failed." },
     ] },

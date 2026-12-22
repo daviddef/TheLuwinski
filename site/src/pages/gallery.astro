@@ -1,0 +1,26 @@
+---
+/* The Gallery: every picture this archive shows, in one sheet, in the order the records were made. Thirty-two, each one the
+   same image a page already argues from (src/data/plates.json holds the file, its kind, its year and the page that reads it;
+   the words under each are that page's own alt text). The archive holds no photograph of a person: what it holds are register
+   entries, index leaves, directory pages and Kurt's own papers. One printout is left out on purpose, a 2001 telephone-listing
+   page that names living people; it stays on the page that discusses it. */
+import Base from "../layouts/Base.astro";
+import Gallery from "@daviddef/archive-kit/components/Gallery.astro";
+import { u } from "../lib/url.js";
+import plates from "../data/plates.json";
+const yr = (s) => +(String(s).match(/\d{4}/) || [9999])[0];
+const sheet = [...plates].sort((a, b) => yr(a.when) - yr(b.when)).map((p) => ({
+  src: u("/" + p.f), w: p.w, h: p.h, title: p.title, alt: p.alt, kind: p.kind, when: p.when,
+  href: "/" + p.page + "/", hrefLabel: "Where it is read",
+}));
+---
+<Base title="Gallery" noAutolink={true}
+  subtitle={`Research · ${plates.length} pictures, oldest first`}
+  lede="Every picture this archive shows, in one sheet. Click one to open it full size; the arrow keys move along.">
+  <p>These are the records the archive argues from: register entries, index leaves, directory pages and Kurt's own papers.
+  <a href={u("/snapshots/")}>Snapshots</a> gathers the same pictures by the reading each one supports, and
+  <a href={u("/documents/")}>Documents</a> lists the ones shown whole. This page is for finding one.</p>
+  <p class="small"><strong>No photograph of a living person is published</strong>, and the archive holds none of anyone else: a
+  living person is named with a relationship and nothing more.</p>
+  <Gallery rows={sheet} u={u} unit="pictures" />
+</Base>
