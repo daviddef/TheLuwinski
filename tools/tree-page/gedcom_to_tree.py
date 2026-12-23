@@ -54,6 +54,24 @@ def year_of(s):
     m = re.search(r'(?<!\d)(1[0-9]{3}|20[0-9]{2})(?!\d)', s or '')
     return int(m.group(1)) if m else None
 
+# A date is exact only when it is a plain calendar date: day and month if given, ONE year, and nothing else. Anything more (ABT, EST, CAL, BEF, AFT, BET, FROM, TO,
+# INT, «about», «c.», «?», «1850s», «1774 or 1779», a phrase) leaves words or a second year behind, and the viewer then writes «c.» before the year.
+_MONTHS = r'jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sep(t(ember)?)?|oct(ober)?|nov(ember)?|dec(ember)?'
+def exact_date(s):
+    s = re.sub(r'@#D[^@]*@', ' ', s or '')
+    s = re.sub(r'(?<!\d)(1\d{3}|20\d{2})/\d{1,2}(?!\d)', r'\1', s)          # dual dating (1750/51) is one year
+    if len(re.findall(r'(?<!\d)(?:1\d{3}|20\d{2})(?!\d)', s)) != 1: return False
+    s = re.sub(r'(?i)(?<![a-z])(%s|julian|gregorian|quarter|q[1-4])(?![a-z])' % _MONTHS, ' ', s)
+    s = re.sub(r'(?i)(?<=\d)(st|nd|rd|th)(?![a-z])', ' ', s)
+    return not re.sub(r'[\d\s./,-]', '', s)
+
+def date_of(e):
+    d = e.get('DATE') if e else None
+    return d.val if d else ''
+
+# words in a place field that say there is no place: nothing to quote as a recorded place of death
+def says_nothing(s): return not s or fold(s).strip(' .()[]') in ('', '?', 'unknown', 'not known', 'not recorded', 'n/a', 'na')
+
 def clean_name(n):
     given = surn = ''
     if n is None: return '', ''
@@ -96,12 +114,16 @@ def main():
     for r in recs:
         if r.tag != 'INDI': continue
         given, sur = clean_name(r.get('NAME'))
-        by, bp, _ = ev(r, 'BIRT', 'CHR', 'BAPM')
+        by, bp, bnode = ev(r, 'BIRT', 'CHR', 'BAPM')
         dy, dp, dnode = ev(r, 'DEAT', 'BURI', 'CREM')
+        # a year taken from a christening or a burial is not the year of the birth or death itself, and a burial place is not a place of death
+        bya = by is not None and (bnode.tag != 'BIRT' or not exact_date(date_of(bnode)))
+        dya = dy is not None and (dnode.tag != 'DEAT' or not exact_date(date_of(dnode)))
+        if dnode is not None and dnode.tag != 'DEAT': dp = None
         res = []
         for e in r.all('RESI'):
             d, p = e.get('DATE'), e.get('PLAC')
-            if p and p.val.strip(): res.append((year_of(d.val if d else ''), p.val.strip()))
+            if p and p.val.strip(): res.append((year_of(d.val if d else ''), p.val.strip(), 0 if exact_date(d.val if d else '') else 1))
         occ = r.get('OCCU')
         srcs = []
         for node in [r] + [k for k in r.kids if k.tag in ('BIRT', 'DEAT', 'MARR', 'CHR', 'BURI', 'RESI')]:
@@ -117,7 +139,7 @@ def main():
                 if t and not any(x['t'] == t for x in srcs): srcs.append({'t': t[:140], **({'u': u} if u else {})})
         has_death = bool(r.get('DEAT') or r.get('BURI') or r.get('CREM'))
         P[r.xref.strip('@')] = dict(id=r.xref.strip('@'), sex=(r.get('SEX').val[:1].lower() if r.get('SEX') and r.get('SEX').val else 'u'),
-            given=given, sur=sur, by=by, bp_raw=bp, dy=dy, dp_raw=dp, resi=res, occ=occ.val if occ else None, srcs=srcs[:6],
+            given=given, sur=sur, by=by, bp_raw=bp, dy=dy, dp_raw=dp, bya=bya, dya=dya, resi=res, occ=occ.val if occ else None, srcs=srcs[:6],
             death_known=has_death, father=None, mother=None, spouse=[], kids=[])
     for fx, f in fams.items():
         h = f.get('HUSB'); w = f.get('WIFE')
@@ -162,7 +184,7 @@ def main():
     for p in P.values():
         if p['liv'] and a.living == 'omit': continue
         want(p['bp_raw']); want(p['dp_raw'])
-        for _, rp in p['resi']: want(rp)
+        for _, rp, _a in p['resi']: want(rp)
     ok = lambda k: pm.get(k) and pm[k].get('lat') is not None and pm[k].get('name')
     sugg = {}
     if a.atlas and any(not ok(k) for k in used):
@@ -197,26 +219,54 @@ def main():
         keep[p['id']] = p
     unplaced = 0
     for p in keep.values():
-        p['bp'] = pname(p['bp_raw'])
+        p['bp'] = pname(p['bp_raw']); p['bpe'] = False
     for _ in range(3):
         for p in keep.values():
             if p['bp']: continue
             for rid in [p['father'], p['mother']] + p['spouse'] + p['kids']:
-                if rid in keep and keep[rid].get('bp') and a.unplaced == 'parent': p['bp'] = keep[rid]['bp']; unplaced += 1; break
+                if rid in keep and keep[rid].get('bp') and a.unplaced == 'parent': p['bp'] = keep[rid]['bp']; p['bpe'] = True; unplaced += 1; break
     dropped_unplaced = [i for i, p in keep.items() if not p['bp']]
     for i in dropped_unplaced: del keep[i]
     for p in keep.values():
-        p['dp'] = pname(p['dp_raw']) or p['bp']
-        # a move: a later residence in another place, else (estimated) the gap between birth and death place
-        p['my'] = None; p['mye'] = False
+        # A PLACE OF DEATH IS STATED ONLY WHERE THE RECORD HAS ONE AND THE MAP CAN PLACE IT. Never the birth place or a residence in its stead.
+        died = None if p['liv'] else pname(p['dp_raw'])
+        p['dp'] = died
+        p['dpu'] = not p['liv'] and not died                                  # no place of death is drawn
+        p['dpt'] = p['dp_raw'] if p['dpu'] and not says_nothing(p['dp_raw']) else None   # ...but the record names one: its words
+        # a move: a later residence in another place, else (estimated) the gap between birth and death place.
+        # A residence that is not the recorded place of death is carried as a route (birth, residence, death place if there is one)
+        p['my'] = None; p['mye'] = False; p['route'] = None
         if not p['liv']:
-            for y, rp in sorted(p['resi'], key=lambda t: (t[0] is None, t[0] or 0)):
+            res = sorted(p['resi'], key=lambda t: (t[0] is None, t[0] or 0))
+            for y, rp, circa in res:
                 n = pname(rp)
-                if n and n != p['bp'] and y and y > p['by'] + 14: p['my'] = y; p['dp'] = n; break
-            if p['my'] is None and p['dp'] != p['bp'] and p['dy'] and p['dy'] - p['by'] > 24:
+                if n and n != p['bp'] and y and y > p['by'] + 14:
+                    if died == n: p['my'] = y; p['mye'] = bool(circa)
+                    else:
+                        # 4th value 1: recorded there that year, so arrived by then; an approximate residence date is «about» instead
+                        p['route'] = [[p['bp'], None, 0], [n, y, circa, 1 - circa]]
+                        if died:
+                            back = next(((z, c) for z, q, c in res if z and z > y and pname(q) == died), None)   # a later residence there, if one is dated
+                            p['route'].append([died, back[0], back[1], 1 - back[1]] if back else [died, None, 0, 0])
+                    break
+            if p['route'] is None and p['my'] is None and died and died != p['bp'] and p['dy'] and p['dy'] - p['by'] > 24:
                 p['my'] = p['by'] + int((p['dy'] - p['by']) * .6); p['mye'] = True
-            if p['dp'] == p['bp']: p['my'] = None
+            if died == p['bp']: p['my'] = None
+    # THE GROUPS ARE COUNTED ON THE WHOLE FILE, BEFORE ANYONE IS DROPPED. Everyone with no year or no place is not drawn and the links to them are cleared just below,
+    # so a family that hangs off an "Unknown" placeholder looked cut off from its own tree on the Orphans tab (a detached family, its members dead ends).
+    # gi is the group's id, cg its size, up is 1 where a parent is in the file but not drawn (so that person is not a dead end).
+    grp, gsize = {}, []
+    for rid in P:
+        if rid in grp: continue
+        g, q, n = len(gsize), [rid], 0; grp[rid] = g
+        while q:
+            x = P[q.pop()]; n += 1
+            for y in [x['father'], x['mother']] + x['spouse'] + x['kids']:
+                if y and y in P and y not in grp: grp[y] = g; q.append(y)
+        gsize.append(n)
     for p in keep.values():
+        p['gi'] = grp[p['id']]; p['cg'] = gsize[p['gi']]
+        p['up'] = 1 if any(p[k] and p[k] not in keep for k in ('father', 'mother')) else 0
         for k in ('father', 'mother'):
             if p[k] not in keep: p[k] = None
         p['spouse'] = [s for s in p['spouse'] if s in keep]; p['kids'] = [k for k in p['kids'] if k in keep]
@@ -256,9 +306,14 @@ def main():
         given = '' if p['liv'] else p['given']
         by = p['by'] if not p['liv'] else (p['by'] // 10 * 10 if a.living == 'redact' else p['by'])
         people.append({'id': i, 'sex': p['sex'], 'given': given, 'sur': p['sur'], 'line': min(li, a.lines - 1), 'by': by,
-            'bp': p['bp'], 'dy': None if p['liv'] else p['dy'], 'dp': None if p['liv'] else p['dp'], 'my': p['my'],
-            'occ': None if p['liv'] else p['occ'], 'father': p['father'], 'mother': p['mother'], 'spouse': p['spouse'], 'kids': p['kids'],
-            'srcs': [] if p['liv'] else p['srcs'], 'bye': p['id'] in est, 'dye': ('d' + p['id']) in est, 'slug': slugs.get(i) or slugs.get(slugify(p['given'] + ' ' + p['sur'])) or (None if p['liv'] else slugify(p['given'] + ' ' + p['sur']))})
+            'bp': p['bp'], 'dy': None if p['liv'] else p['dy'], 'dp': None if p['liv'] else p['dp'], 'my': p['my'], 'mye': p['mye'],
+            'occ': None if p['liv'] else p['occ'], 'father': p['father'], 'mother': p['mother'], 'spouse': p['spouse'], 'kids': p['kids'], 'gi': p['gi'], 'cg': p['cg'], 'up': p['up'],
+            # a slug spells the given name, so a living person gets none, whatever the site's slug map holds
+            'srcs': [] if p['liv'] else p['srcs'], 'bye': p['id'] in est or p['bya'] or p['liv'], 'dye': ('d' + p['id']) in est, 'slug': None if p['liv'] else slugs.get(i) or slugs.get(slugify(p['given'] + ' ' + p['sur'])) or slugify(p['given'] + ' ' + p['sur']),
+            # hid is what the viewer reads as «living»: it writes «Living <surname>» and shows no years, details or links
+            **({'hid': 1} if p['liv'] else {}),
+            **({'route': p['route']} if p['route'] else {}), **({'bpe': True} if p['bpe'] else {}),
+            **({'dpu': True} if p['dpu'] else {}), **({'dpt': p['dpt']} if p['dpt'] else {}), **({'dya': True} if p['dya'] and not p['liv'] else {})})
     # the page pads the line list to the number of colours it has
     out = {'meta': {k: v for k, v in {'title': a.title, 'sub': a.subtitle, 'living': a.living, 'generated': datetime.date.today().isoformat(), 'source': os.path.basename(a.gedcom)}.items() if v},
            'lines': lines, 'focus': focus, 'people': people}
@@ -266,7 +321,9 @@ def main():
     json.dump(out, open(a.out, 'w'), ensure_ascii=False, separators=(',', ':'))
     rep = {'individuals': len(P), 'kept': len(people), 'living': sum(1 for p in P.values() if p['liv']), 'living_policy': a.living,
            'undated_dropped': sum(1 for p in P.values() if p['by'] is None), 'birth_year_estimated': len([e for e in est if not e.startswith('d')]),
-           'death_year_estimated': len([e for e in est if e.startswith('d')]), 'placed_from_relative': unplaced, 'dropped_unplaced': len(dropped_unplaced),
+           'death_year_estimated': len([e for e in est if e.startswith('d')]), 'birth_year_approximate': sum(1 for p in people if p['bye'] and p['id'] not in est and p['dy'] is not None),
+           'death_year_approximate': sum(1 for p in people if p.get('dya')), 'death_place_not_drawn': sum(1 for p in people if p.get('dpu')),
+           'death_place_words_only': sum(1 for p in people if p.get('dpt')), 'placed_from_relative': unplaced, 'dropped_unplaced': len(dropped_unplaced),
            'unresolved_places': dict(sorted(unresolved.items(), key=lambda kv: -kv[1])[:40]), 'focus': focus}
     json.dump(rep, open(os.path.splitext(a.out)[0] + '.report.json', 'w'), indent=1)
     print(json.dumps({k: v for k, v in rep.items() if k != 'unresolved_places'}))

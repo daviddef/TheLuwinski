@@ -48,9 +48,14 @@ def main():
             elif p.get(k) and p['id'] not in P[p[k]]['kids']: errs.append('%s: %s does not list them as a child' % (p['id'], p[k]))
         for c in p['kids']:
             if c not in P: errs.append('%s: child %s missing' % (p['id'], c))
+        # a place of death that is not drawn stays not drawn: no place beside the flag that says there is none, no move to it
+        if p.get('dpu') and (p.get('dp') or p.get('my')): errs.append('%s: marked as having no death place drawn (dpu) but carries dp or a move year' % p['id'])
+        if p.get('dpt') and not p.get('dpu'): errs.append('%s: carries the words of an unplaced death place (dpt) without dpu' % p['id'])
+        if p.get('my') and not p.get('dp'): errs.append('%s: has a move year and no place moved to' % p['id'])
         if p.get('dy') is None:   # living
             if pol == 'omit': errs.append('%s is living but the policy is omit' % p['id'])
-            if p.get('given') or p.get('occ') or p.get('srcs') or p.get('dp'): errs.append('%s is living and carries personal details' % p['id'])
+            if p.get('given') or p.get('occ') or p.get('srcs') or p.get('dp') or p.get('dpt') or p.get('dya') or p.get('slug'): errs.append('%s is living and carries personal details' % p['id'])
+            if p.get('hid') != 1: errs.append('%s is living but not marked hid: 1, so the viewer would draw them with years instead of «Living <surname>»' % p['id'])
         elif p['by'] and p['by'] > NOW - 100 and p['dy'] is None: errs.append('%s recent birth without death' % p['id'])
     if t.get('focus') not in P: errs.append('focus person %r is not in the tree' % t.get('focus'))
     # a flag whose SVG path data is broken fills the viewer's console with "Expected number" errors on every page that draws it.
