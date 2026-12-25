@@ -78,6 +78,7 @@ GENERATED = {
     "data/labsa-catalogue.json",             # tools/labsa.py: the Landesarchiv's own catalogue of index volumes
     "site/src/data/records.json",            # tools/build-records.py: one row per ledger entry, scan or public address
     "site/src/data/era-places.json",         # tools/build-era.py, from data/era/ground.tsv and era/towns.tsv: place strings and a region id, no names
+    "site/src/data/atlas-events.json",       # the kit's build_atlas_events.py, from the Record Atlas's mass-death-events.json filtered to the places in atlas-data.json: event ids and years, no names
     "site/src/data/era-snapshot.json",       # tools/build-era.py --snapshot, from the Record Atlas's context contract: region eras and regime labels, no names
     "site/src/data/direct-line.json",        # the kit's directline.py, from story.json's ribbon (who is on our direct line); checked by check:directline
     "site/src/data/family-lines.json",       # tools/build-family-lines.py: the family ribbons and how our line connects, from the story, register and English line
