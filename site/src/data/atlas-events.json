@@ -1,0 +1,68 @@
+{
+ "cholera-second": {
+  "name": "Second cholera pandemic",
+  "type": "epidemic",
+  "from": 1829,
+  "to": 1851,
+  "says": "Cholera spread from India across Western Asia to Russia, Europe, Britain and the Americas, and east to China and Japan, reaching Britain in October 1831.",
+  "toll": "No overall total is given; the article describes hundreds of thousands of deaths in Europe, with local figures such as about 100,000 each in Russia and France and 6,536 in London.",
+  "open": "The dates are not agreed (1826-1837 versus 1829-1849 or later), and the sources give no overall toll, only national and city counts.",
+  "wiki": "1826–1837 cholera pandemic",
+  "url": "https://en.wikipedia.org/wiki/1826%E2%80%931837_cholera_pandemic"
+ },
+ "covid-19": {
+  "name": "The COVID-19 pandemic",
+  "type": "epidemic",
+  "from": 2020,
+  "to": 2023,
+  "says": "Global pandemic of the coronavirus SARS-CoV-2, first detected in Wuhan, China, in December 2019; WHO assessed it as a pandemic on 11 March 2020 and ended the health emergency in May 2023.",
+  "toll": "As of 18 Sept 2026, 7.1 million confirmed deaths; modelled excess-death estimates run from 18.5 to 35.2 million. WHO put excess deaths in 2020-21 alone at 14.9 million (range 13.3-16.6).",
+  "open": "Official counts are widely held to undercount. Excess-death estimates differ by method and source, and the share caused directly by the virus is debated. The end date depends on the definition used.",
+  "wiki": "COVID-19 pandemic",
+  "url": "https://en.wikipedia.org/wiki/COVID-19_pandemic"
+ },
+ "great-purge": {
+  "name": "Great Purge",
+  "type": "atrocity",
+  "from": 1936,
+  "to": 1938,
+  "says": "Under Stalin, the NKVD arrested and executed huge numbers of party members, officials, army officers and ordinary people, with mass operations against social and national groups, mainly in 1937 and 1938.",
+  "toll": "Archives record 681,692 executions in 1937-1938; Wikipedia says scholars estimate 700,000 to 1.2 million deaths, counting executions, camp deaths and deaths soon after release.",
+  "open": "Totals depend on what is counted (executions, camp deaths, post-release deaths) and on dates. Popular estimates once ran from 500,000 to 7 million, which archives do not support. Wikipedia dates it 1936-1939.",
+  "wiki": "Great Purge",
+  "url": "https://en.wikipedia.org/wiki/Great_Purge"
+ },
+ "hiv-aids": {
+  "name": "The HIV/AIDS pandemic",
+  "type": "epidemic",
+  "from": 1981,
+  "to": 2026,
+  "says": "Disease caused by the retrovirus HIV, which passed from primates to humans in west-central Africa in the early to mid 20th century and was recognised as AIDS in 1981; it spread worldwide and continues.",
+  "toll": "At least 42.3 million deaths from 1981 to 2024 (Wikipedia); WHO's July 2026 fact sheet says 44.2 million to date. The two differ mainly by cut-off year; deaths continue, about 570,000 in 2025.",
+  "open": "Cumulative totals depend on the cut-off year and on modelled estimates, since death registration is incomplete in many countries. Wikidata lists earlier cumulative totals of 32 and 40.4 million.",
+  "wiki": "HIV/AIDS",
+  "url": "https://en.wikipedia.org/wiki/HIV%2FAIDS"
+ },
+ "holocaust": {
+  "name": "The Holocaust",
+  "type": "genocide",
+  "from": 1941,
+  "to": 1945,
+  "says": "The systematic murder of European Jews by Nazi Germany and its collaborators, carried out by mass shootings in eastern Europe and by gassing at extermination camps, mainly in occupied Poland.",
+  "toll": "The Nazi German regime and its allies and collaborators murdered about six million Jews in 1941-45; the Wikipedia article gives 5.7 million as a conservative lower figure. Non-Jewish victims are counted separately.",
+  "open": "The six million is a rounded total built from several kinds of records; lower tallies near 5.7 million exist. Whether non-Jewish victims fall under the term Holocaust varies by author.",
+  "wiki": "The Holocaust",
+  "url": "https://en.wikipedia.org/wiki/The_Holocaust"
+ },
+ "influenza-1918": {
+  "name": "The 1918 influenza pandemic",
+  "type": "epidemic",
+  "from": 1918,
+  "to": 1920,
+  "says": "Influenza A (H1N1) pandemic that spread worldwide in several waves from spring 1918 to 1920, infecting about a third of humanity, with notably high mortality among young adults.",
+  "toll": "Estimates run from about 17 million (a 2018 reassessment) through at least 50 million (CDC) to figures above 100 million; about 500 million were infected. Covers 1918-1920, worldwide.",
+  "open": "The global toll is uncertain by a factor of six, and the 17 million figure is itself contested. The name 'Spanish flu' is misleading: the place where it began is unknown.",
+  "wiki": "Spanish flu",
+  "url": "https://en.wikipedia.org/wiki/Spanish_flu"
+ }
+}

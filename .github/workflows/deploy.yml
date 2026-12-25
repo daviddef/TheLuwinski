@@ -156,6 +156,12 @@ jobs:
         run: python3 tools/check-families.py --dist dist
       - name: Check that the family-page gate still catches what it should
         run: python3 tools/check-families.py --dist dist --selftest
+      # «What was happening around them» and the snapshot pictures on a person's page (27 December 2026): the events file holds exactly the
+      # events the Roots & Routes slice names, and neither section is ever on a living, noindex or placeholder page. The Atlas itself is not in CI;
+      # `npm run check:events:atlas` (the kit's build_atlas_events.py --check) says the file is what the Atlas gives, on the machine that has it.
+      - name: Check the world-around events and the snapshots on person pages
+        run: python3 ../tools/check-events.py --dist dist && python3 ../tools/check-events.py --selftest
+        working-directory: site
       # The ratchet behind the name linker: a page may only get better. A name that resolves and is left unlinked, a link whose
       # person has since been merged or hidden, or any link to a living address fails the deploy. Counts only; it prints no name.
       - name: Check that every name that resolves is linked, and that no page got worse

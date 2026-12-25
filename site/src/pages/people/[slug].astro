@@ -43,6 +43,10 @@ import { personMeta } from '@daviddef/archive-kit/lib/person.js';
 import { md, mdp } from '@daviddef/archive-kit/lib/md.js';
 import PersonStory from '@daviddef/archive-kit/components/PersonStory.astro';
 import PersonRootsViews from '@daviddef/archive-kit/components/PersonRootsViews.astro';
+import PersonWorldAround from '@daviddef/archive-kit/components/PersonWorldAround.astro';
+import Snapshot from '@daviddef/archive-kit/components/Snapshot.astro';
+import snapshots from '../../data/snapshots.json';
+import { worldForRegister, worldForEnglish } from '../../lib/world.js';
 import '@daviddef/archive-kit/styles/persontree.css';
 import '@daviddef/archive-kit/styles/personpage.css';
 import data from '../../data/english-people.json';
@@ -169,6 +173,16 @@ else if (stub) STORY = storyFor(stub.slug);
 else if (reg && !view.living && !view.placeholder) STORY = storyFor(reg.slug);
 const STORYMODE = !!STORY;
 const rootsId = STORYMODE && inRoots(pageSlug) ? rootsIdOf(pageSlug) : null;
+/* WHAT WAS HAPPENING AROUND THEM (kit slot "world", 27 December 2026) and THE PAGES THEMSELVES (kit slot "media"): both for a person who has died and
+   whose page is indexed, and for nobody else. src/lib/world.js says which places the record DATES a person at (and how little it claims where a year
+   is missing); src/data/atlas-events.json is the Atlas's events for the places the Roots & Routes slice holds (tools: the kit's build_atlas_events.py).
+   A snapshot is shown on the page of each person src/data/snapshots.json names for it (the same rows /snapshots/ draws, from the kit's snapshots.py);
+   the kit draws neither slot for a living person, and this file does not compute them. */
+const drawn = STORYMODE && !meta.noindex && !(reg && (view.living || view.placeholder));
+const WORLD = !drawn ? [] : p ? worldForEnglish(p) : reg ? worldForRegister(reg) : [];
+const SNAPS = (!meta.noindex && !(reg && (view.living || view.placeholder)) ? (snapshots.bySlug[pageSlug] || []) : [])
+  .map((id) => snapshots.rows.find((s) => s.id === id)).filter(Boolean);
+const firstName = (p ? p.name : reg ? reg.first || reg.name : '').split(' ')[0] || 'this person';
 ---
 <Base title={meta.title} subtitle={description} noindex={meta.noindex} structured={!meta.living} about={about} ownHeading noAutolink>
 
@@ -187,6 +201,8 @@ const rootsId = STORYMODE && inRoots(pageSlug) ? rootsIdOf(pageSlug) : null;
 
     {STORYMODE && <Fragment slot="story"><PersonStory stages={STORY} md={(x) => `<p>${mdp(x)}</p>`} gradeSay={GRADE_SAY} u={u} /></Fragment>}
     {rootsId && <Fragment slot="where"><PersonRootsViews pid={rootsId} u={u} /></Fragment>}
+    {WORLD.length > 0 && <Fragment slot="world"><PersonWorldAround events={WORLD} name={firstName} /></Fragment>}
+    {SNAPS.length > 0 && <Fragment slot="media">{SNAPS.map((s) => <Snapshot s={s} compact u={u} />)}</Fragment>}
 
     {others.length > 0 && (
       <Fragment slot="namesakes"><div id={SECTION_ID} style="scroll-margin-top:8.5rem"><OthersOfThisName others={others} /></div></Fragment>
@@ -259,6 +275,8 @@ const rootsId = STORYMODE && inRoots(pageSlug) ? rootsIdOf(pageSlug) : null;
 
     {STORYMODE && <Fragment slot="story"><PersonStory stages={STORY} md={(x) => `<p>${mdp(x)}</p>`} gradeSay={GRADE_SAY} u={u} /></Fragment>}
     {rootsId && <Fragment slot="where"><PersonRootsViews pid={rootsId} u={u} /></Fragment>}
+    {WORLD.length > 0 && <Fragment slot="world"><PersonWorldAround events={WORLD} name={firstName} /></Fragment>}
+    {SNAPS.length > 0 && <Fragment slot="media">{SNAPS.map((s) => <Snapshot s={s} compact u={u} />)}</Fragment>}
 
     {others.length > 0 && (
       <Fragment slot="namesakes"><div id={SECTION_ID} style="scroll-margin-top:8.5rem"><OthersOfThisName others={others} /></div></Fragment>
@@ -319,6 +337,8 @@ const rootsId = STORYMODE && inRoots(pageSlug) ? rootsIdOf(pageSlug) : null;
 
     {STORYMODE && <Fragment slot="story"><PersonStory stages={STORY} md={(x) => `<p>${mdp(x)}</p>`} gradeSay={GRADE_SAY} u={u} /></Fragment>}
     {rootsId && <Fragment slot="where"><PersonRootsViews pid={rootsId} u={u} /></Fragment>}
+    {WORLD.length > 0 && <Fragment slot="world"><PersonWorldAround events={WORLD} name={firstName} /></Fragment>}
+    {SNAPS.length > 0 && <Fragment slot="media">{SNAPS.map((s) => <Snapshot s={s} compact u={u} />)}</Fragment>}
 
     {others.length > 0 && (
       <Fragment slot="namesakes"><div id={SECTION_ID} style="scroll-margin-top:8.5rem"><OthersOfThisName others={others} /></div></Fragment>
