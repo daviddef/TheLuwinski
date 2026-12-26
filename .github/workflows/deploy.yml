@@ -117,6 +117,13 @@ jobs:
       - name: Check the snapshots
         run: npm run check:snapshots
         working-directory: site
+      # «Where we have looked» (kit/docs/looked-standard.md, 26 December 2026): site/src/data/looked.json is what the Kit's builder writes through
+      # tools/looked_adapter.py. --lint reads the OUTPUT only (the register moves between builds, and CI has no Atlas checkout or private living list):
+      # keys present, every outcome one the section draws, no repeated row id, every nil row with a verdict, no id with its underscore stripped.
+      # The living-name check is the rebuild's own step (the checklist in the doc) and check:living on the built pages.
+      - name: Check «Where we have looked» (the committed file is well-formed)
+        run: npm run check:looked
+        working-directory: site
       # A found row must say which page of the archive the finding went into (its `ev`), or say `logOnly` (kit/docs/whats-new-receipts.md,
       # 12 November 2026). Only rows dated from the day in docs/row-pages.json are checked; earlier rows are left as they are.
       - name: Check that every new found row names the page it updated
