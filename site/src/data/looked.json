@@ -10,6 +10,9 @@
 "data/tree-page/atlas-data.json": "cc5ace2df167eb80",
 "data/tree-page/place_map.json": "8fc407bdf29bb39d"
 },
+"living": {
+"names": 15
+},
 "surnameKey": {
 "castle": "castle",
 "leibholz": "leibholz",
