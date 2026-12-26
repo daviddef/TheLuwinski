@@ -45,6 +45,8 @@ import PersonStory from '@daviddef/archive-kit/components/PersonStory.astro';
 import PersonRootsViews from '@daviddef/archive-kit/components/PersonRootsViews.astro';
 import PersonWorldAround from '@daviddef/archive-kit/components/PersonWorldAround.astro';
 import Snapshot from '@daviddef/archive-kit/components/Snapshot.astro';
+import PersonLooked from '@daviddef/archive-kit/components/PersonLooked.astro';
+import { lookedFor, LOOKED_OUTCOMES } from '../../lib/looked.js';
 import snapshots from '../../data/snapshots.json';
 import { worldForRegister, worldForEnglish } from '../../lib/world.js';
 import '@daviddef/archive-kit/styles/persontree.css';
@@ -183,6 +185,11 @@ const WORLD = !drawn ? [] : p ? worldForEnglish(p) : reg ? worldForRegister(reg)
 const SNAPS = (!meta.noindex && !(reg && (view.living || view.placeholder)) ? (snapshots.bySlug[pageSlug] || []) : [])
   .map((id) => snapshots.rows.find((s) => s.id === id)).filter(Boolean);
 const firstName = (p ? p.name : reg ? reg.first || reg.name : '').split(' ')[0] || 'this person';
+/* WHERE WE HAVE LOOKED (kit slot "looked", 27 December 2026): the searches in the search register made for this person's surname at the places their record holds,
+   and the volumes the Record Atlas lists there that nobody has opened for the name. For the same pages as the world section (a person who has died, a
+   story, an indexed page; never a living person, a placeholder or a stub), from src/data/looked.json (tools/looked_adapter.py through the kit's
+   build_looked.py; a snapshot, rebuilt by hand because it needs the Record Atlas checkout and the private living list). */
+const LOOKED = drawn && (p || reg) ? lookedFor(p || reg) : null;   // a stub (a relative the English line names) has neither: no section for it
 ---
 <Base title={meta.title} subtitle={description} noindex={meta.noindex} structured={!meta.living} about={about} ownHeading noAutolink>
 
@@ -202,6 +209,7 @@ const firstName = (p ? p.name : reg ? reg.first || reg.name : '').split(' ')[0] 
     {STORYMODE && <Fragment slot="story"><PersonStory stages={STORY} md={(x) => `<p>${mdp(x)}</p>`} gradeSay={GRADE_SAY} u={u} /></Fragment>}
     {rootsId && <Fragment slot="where"><PersonRootsViews pid={rootsId} u={u} /></Fragment>}
     {WORLD.length > 0 && <Fragment slot="world"><PersonWorldAround events={WORLD} name={firstName} /></Fragment>}
+    {LOOKED && <Fragment slot="looked"><PersonLooked rows={LOOKED.rows} places={LOOKED.places} names={LOOKED.names} span={LOOKED.span} outcomes={LOOKED_OUTCOMES} cap={8} u={u} moreHref="/searched/" moreLabel="the search register" /></Fragment>}
     {SNAPS.length > 0 && <Fragment slot="media">{SNAPS.map((s) => <Snapshot s={s} compact u={u} />)}</Fragment>}
 
     {others.length > 0 && (
@@ -338,6 +346,7 @@ const firstName = (p ? p.name : reg ? reg.first || reg.name : '').split(' ')[0] 
     {STORYMODE && <Fragment slot="story"><PersonStory stages={STORY} md={(x) => `<p>${mdp(x)}</p>`} gradeSay={GRADE_SAY} u={u} /></Fragment>}
     {rootsId && <Fragment slot="where"><PersonRootsViews pid={rootsId} u={u} /></Fragment>}
     {WORLD.length > 0 && <Fragment slot="world"><PersonWorldAround events={WORLD} name={firstName} /></Fragment>}
+    {LOOKED && <Fragment slot="looked"><PersonLooked rows={LOOKED.rows} places={LOOKED.places} names={LOOKED.names} span={LOOKED.span} outcomes={LOOKED_OUTCOMES} cap={8} u={u} moreHref="/searched/" moreLabel="the search register" /></Fragment>}
     {SNAPS.length > 0 && <Fragment slot="media">{SNAPS.map((s) => <Snapshot s={s} compact u={u} />)}</Fragment>}
 
     {others.length > 0 && (
