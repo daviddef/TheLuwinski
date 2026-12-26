@@ -1,0 +1,273 @@
+{
+"_note": "Built by the kit's tools/build_looked.py from the search register, the people records, the Roots & Routes Atlas place data and the Record Atlas surname catalogue; do not edit by hand. Read by the kit's lookedfor.js for the #looked section.",
+"built": "2026-12-26",
+"catalogueBuilt": "2026-12-26",
+"inputs": {
+"site/src/data/searched.json": "41a0d6aa19769b3e",
+"site/src/data/register.json": "7a8de2cec024761e",
+"site/src/data/english-people.json": "e58de0360a5eb831",
+"site/src/data/families.json": "e260da132581e27c",
+"data/tree-page/atlas-data.json": "cc5ace2df167eb80",
+"data/tree-page/place_map.json": "8fc407bdf29bb39d"
+},
+"surnameKey": {
+"castle": "castle",
+"leibholz": "leibholz",
+"schmul": "schmul",
+"wear": "wear"
+},
+"labels": {
+"castle": "Castle",
+"leibholz": "Leibholz",
+"schmul": "Schmul",
+"wear": "Wear"
+},
+"placeAlias": {},
+"rows": [
+{
+"id": 0,
+"src": "Genealogia w Archiwach",
+"volume": "USC Szubin Miasto, marriages 1874 (sygn. 141, 6/1792/0/2.2/141), scan 10, read at the image through the Loris IIIF tile server at up to 2x native",
+"years": "",
+"span": null,
+"what": "The LEIBHOLZ x SCHMUL marriage entry of 1874, re-read letter by letter against the registrar's own capitals elsewhere on the page",
+"when": "2026-09-27",
+"ord": 0,
+"outcome": "yield",
+"surnames": [
+"leibholz",
+"schmul"
+],
+"places": [
+"posen",
+"szubin"
+],
+"href": "https://www.genealogiawarchiwach.pl/",
+"volumes": []
+},
+{
+"id": 2,
+"src": "Archiwum Panstwowe w Bydgoszczy",
+"volume": "USC Szubin Miasto, ALPHABETISCHES VERZEICHNIS zum Sterbe-Register 1894-1908 (sygn. 246), 103 scans, supplied by the archive as a PDF. THE LETTER L READ ENTRY BY ENTRY, all four pages, every year…",
+"years": "1894–1911",
+"span": [
+1894,
+1911
+],
+"what": "LEIBHOLZ, in the death index of the family's own registry office",
+"when": "2026-09-28",
+"ord": 0,
+"outcome": "nothing",
+"surnames": [
+"leibholz"
+],
+"places": [
+"posen",
+"szubin"
+],
+"href": "https://www.bydgoszcz.ap.gov.pl/",
+"volumes": [],
+"nil": {
+"leibholz": [
+"covered"
+]
+}
+},
+{
+"id": 3,
+"src": "Archiwum Panstwowe w Bydgoszczy",
+"volume": "same volume, sygn. 246, the S and Sch letters: the SURNAME COLUMN ONLY read across all nine pages, not the other columns",
+"years": "",
+"span": null,
+"what": "SCHMUL, the bride's family, in the same death index",
+"when": "2026-09-28",
+"ord": 0,
+"outcome": "nothing",
+"surnames": [
+"schmul"
+],
+"places": [
+"posen",
+"szubin"
+],
+"href": "https://www.bydgoszcz.ap.gov.pl/",
+"volumes": [],
+"nil": {
+"schmul": [
+"covered"
+]
+}
+},
+{
+"id": 4,
+"src": "Findmypast",
+"volume": "England Births & Baptisms 1538-1975, Newington in Surrey",
+"years": "1538–1975",
+"span": [
+1538,
+1975
+],
+"what": "The parents of the WEAR at the top of this line, born about 1823 at Newington and so before civil registration",
+"when": "2026-09-28",
+"ord": 0,
+"outcome": "yield",
+"surnames": [
+"wear"
+],
+"places": [
+"surrey"
+],
+"href": "https://search.findmypast.com.au/search-world-records/england-births-and-baptisms-1538-1975",
+"volumes": []
+},
+{
+"id": 5,
+"src": "Findmypast",
+"volume": "1841 England, Wales & Scotland Census, Surrey, surname WEAR with variants, born 1818-1828",
+"years": "1818–1828",
+"span": [
+1818,
+1828
+],
+"what": "The same man in his father's household, which was the other route to the same answer",
+"when": "2026-09-28",
+"ord": 0,
+"outcome": "nothing",
+"surnames": [
+"wear"
+],
+"places": [
+"surrey"
+],
+"href": "https://search.findmypast.com.au/search-world-records/1841-england-wales-and-scotland-census",
+"volumes": [],
+"nil": {
+"wear": [
+"missed",
+"Weare"
+]
+}
+},
+{
+"id": 6,
+"src": "Findmypast",
+"volume": "British Newspaper Archive, Hertfordshire titles: exact-phrase searches on an address, on a married-name death, and on a full name",
+"years": "",
+"span": null,
+"what": "WEAR and CASTLE at Letchworth, Hitchin and Baldock",
+"when": "2026-09-27",
+"ord": 0,
+"outcome": "yield",
+"surnames": [
+"castle",
+"wear"
+],
+"places": [
+"hertfordshire"
+],
+"href": "https://www.findmypast.com.au/search-newspapers",
+"volumes": []
+},
+{
+"id": 8,
+"src": "Findmypast",
+"volume": "Passenger Lists Leaving UK 1890-1960 (TNA BT 27), PAGE IMAGES read, not transcripts",
+"years": "1890–1960",
+"span": [
+1890,
+1960
+],
+"what": "The last address in the United Kingdom, which the transcript does not carry, for the April 1939 departure",
+"when": "2026-09-29",
+"ord": 0,
+"outcome": "yield",
+"surnames": [
+"wear"
+],
+"places": [
+"hertfordshire"
+],
+"href": "https://www.findmypast.com.au/transcript?id=TNA%2FBT27%2F1540000042%2F00189",
+"volumes": []
+},
+{
+"id": 9,
+"src": "Findmypast",
+"volume": "Passenger Lists Leaving UK 1890-1960 (TNA BT 27), PAGE IMAGES read, not transcripts",
+"years": "1890–1960",
+"span": [
+1890,
+1960
+],
+"what": "The same column for the August 1939 departure, as an independent check on the April reading",
+"when": "2026-09-29",
+"ord": 0,
+"outcome": "yield",
+"surnames": [
+"wear"
+],
+"places": [
+"hertfordshire"
+],
+"href": "https://www.findmypast.com.au/transcript?id=TNA%2FBT27%2F1542000024%2F00223",
+"volumes": []
+},
+{
+"id": 11,
+"src": "Findmypast",
+"volume": "Passenger Lists Leaving UK 1890-1960 (TNA BT 27), PAGE IMAGE read, not transcript",
+"years": "1890–1960",
+"span": [
+1890,
+1960
+],
+"what": "The last UK address on the 1937 departure, to test whether the 1939 address was already the family home",
+"when": "2026-09-29",
+"ord": 0,
+"outcome": "yield",
+"surnames": [
+"wear"
+],
+"places": [
+"hertfordshire"
+],
+"href": "https://www.findmypast.com.au/transcript?id=TNA%2FBT27%2F1490000047%2F00171",
+"volumes": []
+}
+],
+"places": {
+"hertfordshire": {
+"name": "Hertfordshire",
+"atlas": null,
+"volumes": [],
+"catalogued": 0
+},
+"posen": {
+"name": "Posen",
+"atlas": "posen",
+"volumes": [],
+"catalogued": 0
+},
+"surrey": {
+"name": "Surrey",
+"atlas": null,
+"volumes": [],
+"catalogued": 0
+},
+"szubin": {
+"name": "Szubin",
+"atlas": null,
+"volumes": [],
+"catalogued": 0
+}
+},
+"stats": {
+"shown on person pages (by tag)": 9,
+"no surname tag": 39,
+"a surname but no place the people records name": 1
+},
+"totals": {
+"register": 49,
+"shown": 9
+}
+}
