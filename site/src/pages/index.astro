@@ -97,8 +97,8 @@ const lives = [
    (doc / inf / lore), so the Berlin-to-Kraichtal leg the story marks as lore is dotted. Berlin to Auschwitz (26 February 1943) is a leg of the
    story's own map, so it is here too.
    CANVAS: the spine's rows (the direct line to Kurt; the generation below him is living and is not drawn), years and places read from register.json.
-   PLAN: open-questions.json. This archive grades none of its questions (see open-questions.astro), so each is passed as open; the one that is about a
-   living person's parentage is left out by `skip`, as the default rule leaves out any that name the author. */
+   PLAN: open-questions.json. This archive grades none of its questions (see open-questions.astro), so none is given a grade; the Kit counts a blank
+   grade as open. Question 2 is left off the tile by its number. */
 const mapPlace = {};
 story.maps.forEach((m) => m.places.forEach((p) => { mapPlace[p.id] = { name: p.name, lat: p.lat, lon: p.lon }; }));
 const seenLeg = new Set();
@@ -121,8 +121,8 @@ const homeRows = spine.rows.map((r) => {
     children: [], hisSiblings: [],
   };
 });
-const homeQuestions = openQuestions.rows.map((r) => ({ q: r.q, status: 'open' }));
-const homeSkip = /\b(Derrick|David|living|my|our|us|we)\b/i;
+/* question about a living person: leave it off the tile */
+const homeQuestions = openQuestions.rows.filter((r) => String(r.n) !== '2').map((r) => ({ q: r.q }));
 const marks = { m:['m','Marriage'], d:['d','Divorce or action filed'], e:['e','Left the country'], x:['x','Deported, or died abroad'], '?':['q','The pivot'] };
 const decades = [];
 for (let y = 1860; y <= 2030; y += 20) decades.push(y);
@@ -143,7 +143,7 @@ for (let y = 1860; y <= 2030; y += 20) decades.push(y);
     <div class="card"><a href={base + '/story/'}>Start with the story</a><p>The family of record told once, as a short book: Schubin and the Ermland, a merchant and a milliner in Berlin, a hatter on Eloff Street, a woman from Lourenço Marques. Every paragraph says how well it is known.</p></div>
   </div>
 
-  <HomeViews archive="luwinski" legs={homeLegs} tree={treeFile} rows={homeRows} questions={homeQuestions} skip={homeSkip}
+  <HomeViews archive="luwinski" legs={homeLegs} tree={treeFile} rows={homeRows} questions={homeQuestions}
              planHref={u('/open-questions/')} planLabel="Open the questions" u={u} />
 
   <h2>Two spines</h2>
