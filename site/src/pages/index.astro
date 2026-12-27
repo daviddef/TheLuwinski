@@ -3,6 +3,14 @@ import Base from '../layouts/Base.astro';
 import fs from 'node:fs';
 import path from 'node:path';
 import register from '../data/register.json';
+import HomeViews from '@daviddef/archive-kit/components/HomeViews.astro';
+import story from '../data/story.json';
+import spine from '../data/spine.json';
+import openQuestions from '../data/open-questions.json';
+import { u } from '../lib/url.js';
+/* The people file the /roots/ viewer is built from (scripts/build-tree-page.py; living people are omitted from it). HomeViews draws one star for
+   each person in it who is dead and drawn, with no name, and stops the build if a star could be a living person. */
+import treeFile from '../../../data/tree-page/tree.json';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const c = register.counts;
 // The hero band renders only if the image is actually present, so the page never
@@ -84,6 +92,37 @@ const lives = [
     [2022,'x','Died in South Africa','27 October 2022. Estate 12294/2023, gazetted three times. Its death notice names his father — the man the family tree can only call “Unknown da Rocha”. That file has been on request since the beginning.'],
   ]],
 ];
+/* The four pictures under the opening cards (Kit HomeViews, 27 December 2026), all read from files the archive already keeps; nothing is typed twice.
+   COMPASS: the legs the story's own maps draw (story.json maps), each place once, in the order each move begins. A leg keeps the story's grade
+   (doc / inf / lore), so the Berlin-to-Kraichtal leg the story marks as lore is dotted. Berlin to Auschwitz (26 February 1943) is a leg of the
+   story's own map, so it is here too.
+   CANVAS: the spine's rows (the direct line, down to the last person who has died; the generation below is living and is not drawn), years and places read from register.json.
+   PLAN: open-questions.json. This archive grades none of its questions (see open-questions.astro), so none is given a grade; the Kit counts a blank
+   grade as open. Question 2 is left off the tile by its number. */
+const mapPlace = {};
+story.maps.forEach((m) => m.places.forEach((p) => { mapPlace[p.id] = { name: p.name, lat: p.lat, lon: p.lon }; }));
+const seenLeg = new Set();
+const homeLegs = [];
+story.maps.forEach((m) => m.legs.forEach((L) => {
+  const k = L.from + '>' + L.to;
+  if (seenLeg.has(k)) return;
+  seenLeg.add(k);
+  homeLegs.push({ from: mapPlace[L.from], to: mapPlace[L.to], when: L.years, grade: L.grade });
+}));
+const legYear = (L) => Math.min(...(String(L.when).match(/\d{4}/g) || [9999]).map(Number));
+homeLegs.sort((x, y) => legYear(x) - legYear(y));
+const regBy = Object.fromEntries(register.people.filter((p) => p.slug).map((p) => [p.slug, p]));
+const homeRows = spine.rows.map((r) => {
+  const rp = r.person ? regBy[r.person] : null;
+  return {
+    gen: r.gen, spouse: r.spouse, weak: r.confidence === 'Inferred',
+    born: rp && rp.by ? String(rp.by) : '',
+    place: rp ? ((rp.facts || []).find((f) => f.ty === 'BIRT') || {}).place || '' : '',
+    children: [], hisSiblings: [],
+  };
+});
+/* question about a living person: leave it off the tile */
+const homeQuestions = openQuestions.rows.filter((r) => String(r.n) !== '2').map((r) => ({ q: r.q }));
 const marks = { m:['m','Marriage'], d:['d','Divorce or action filed'], e:['e','Left the country'], x:['x','Deported, or died abroad'], '?':['q','The pivot'] };
 const decades = [];
 for (let y = 1860; y <= 2030; y += 20) decades.push(y);
@@ -103,6 +142,9 @@ for (let y = 1860; y <= 2030; y += 20) decades.push(y);
   <div class="cards">
     <div class="card"><a href={base + '/story/'}>Start with the story</a><p>The family of record told once, as a short book: Schubin and the Ermland, a merchant and a milliner in Berlin, a hatter on Eloff Street, a woman from Lourenço Marques. Every paragraph says how well it is known.</p></div>
   </div>
+
+  <HomeViews archive="luwinski" legs={homeLegs} tree={treeFile} rows={homeRows} questions={homeQuestions}
+             planHref={u('/open-questions/')} planLabel="Open the questions" u={u} />
 
   <h2>Two spines</h2>
   <p>
