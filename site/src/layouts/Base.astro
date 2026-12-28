@@ -110,8 +110,8 @@ const full = title === SITE ? SITE : title + ' \u2014 ' + SITE;
       --ink-2: var(--ink-soft); --ink-3: var(--ink-faint);
       --rule-strong: var(--ink-faint); --panel-2: var(--ground);
       --accent-wash: color-mix(in srgb, var(--accent) 12%, var(--panel));
-      --serif: "EB Garamond", Georgia, "Times New Roman", serif;
-      --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+      --serif: "EB Garamond", "EB Garamond Fallback", Georgia, "Times New Roman", serif;   /* the fallback faces are in styles.css (size-matched to the web font, so the swap does not re-wrap text) */
+      --sans: "Libre Franklin", "Libre Franklin Fallback", "Helvetica Neue", Arial, sans-serif;
       --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
       --measure: 58rem;   /* reading column */
       --wide: 64rem;      /* tables, cards, panels */
