@@ -107,6 +107,10 @@ jobs:
       - name: Check the what's-new page, the ribbon and the search box
         run: python3 node_modules/@daviddef/archive-kit/kit/tools/checkpulse.py --dist dist
         working-directory: site
+      # What's new v3 (28 December 2026): the people strip, the chips and the feed leave out every person the register withholds (tools/selftest-pulse-living.mjs, a made-up fixture).
+      - name: Check that what's new and its feed never show a withheld person
+        run: node ../tools/selftest-pulse-living.mjs
+        working-directory: site
       # The place flags for the corrections page (kit/docs/corrections.md, 17 November 2026): src/data/place-flags.json is made from src/data/place-rows.json and the
       # era snapshot by the kit's placeflags.py (npm run build:placeflags); CI checks the committed file is what they make.
       - name: Check that the place flags are what the era snapshot makes
